@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kangaroo Family Calendar — 袋鼠历</title>
+<meta name="description" content="One shared calendar for the whole family. Muse can write complex schedules for you.">
+<meta property="og:title" content="Kangaroo Family Calendar — 袋鼠历">
+<meta property="og:description" content="One shared calendar for the whole family, with Muse to write complex schedules. Free 3-month trial.">
+<meta property="og:url" content="https://calendar.joeapps.au/">
+<meta property="og:image" content="https://calendar.joeapps.au/icon-256.jpg">
+<style>
+  :root{--mint:#dff3ec;--ink:#17352b;--accent:#f28c28;--card:#ffffff}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,var(--mint),#f7fbf9 55%);color:var(--ink)}
+  main{max-width:760px;margin:0 auto;padding:40px 20px 56px;text-align:center}
+  .icon{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 28px rgba(23,53,43,.18)}
+  h1{font-size:32px;margin:20px 0 8px;letter-spacing:.2px}
+  .tag{font-size:18px;line-height:1.55;margin:0 auto 26px;max-width:560px;color:#33584a}
+  .video{position:relative;aspect-ratio:16/9;background:#123128;border-radius:18px;overflow:hidden;box-shadow:0 14px 36px rgba(23,53,43,.20)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .soon{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;color:#eafff5;padding:20px}
+  .soon .play{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:26px;color:#fff}
+  .points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
+  .point{background:var(--card);border-radius:16px;padding:18px 14px;text-align:left;box-shadow:0 4px 16px rgba(23,53,43,.07)}
+  .point b{display:block;margin-bottom:6px;font-size:16px}.point span{font-size:14px;line-height:1.5;color:#46665a}
+  .trial{font-weight:700;font-size:18px;margin:8px 0 16px}
+  .btn{display:inline-block;background:#000;color:#fff;text-decoration:none;font-size:18px;font-weight:600;padding:15px 30px;border-radius:14px}
+  .lang{margin-top:26px;font-size:14px}.lang button{border:0;background:none;color:#2b6b55;font-size:14px;cursor:pointer;padding:6px 8px}
+  footer{margin-top:34px;font-size:13px;color:#6b857b}
+  @media(max-width:560px){h1{font-size:27px}.points{grid-template-columns:1fr}.point{text-align:center}}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon-256.jpg" alt="Kangaroo Family Calendar icon">
+  <h1 id="title"></h1>
+  <p class="tag" id="tag"></p>
+  <div class="video" id="video"></div>
+  <section class="points" id="points"></section>
+  <p class="trial" id="trial"></p>
+  <a class="btn" id="download" href="https://apps.apple.com/au/app/id6837672170"></a>
+  <div class="lang"><button onclick="setLang('zh')">中文</button>·<button onclick="setLang('en')">English</button></div>
+  <footer>© Joe Apps · Kangaroo Family Calendar<br>
+  <a id="privacy" href="https://qhl42798.github.io/family-calendar-login/privacy.html"></a> ·
+  <a id="support" href="https://qhl42798.github.io/family-calendar-login/support.html"></a></footer>
+</main>
+<script>
+// Fill these two in after uploading the Chinese and English videos to YouTube (public).
+const YOUTUBE_ID = { zh: "IAax7OiuWJo", en: "PVW7IXV6hLs" };
+const COPY = {
+  zh: {
+    title: "袋鼠历",
+    tag: "全家共用一个日历。复杂的日程，还可以让 Muse 帮你写。",
+    soon: "宣传视频即将上线",
+    points: [
+      ["全家一个日历", "爸爸妈妈、孩子、爷爷奶奶都在同一个日历上，颜色分清每个人。谁改了日程，全家立刻看到，不用再打电话挨个通知。"],
+      ["细节记全，全家点开就明白", "通知照片挂附件、地址点开直接导航、备注写清要带什么，重复和提醒方式随你选。日程不只是一个标题，该有的细节都在。"],
+      ["复杂日程，Muse 帮你写", "整学期的课表、每两周一次的课、农历生日，一句话告诉 Muse 就排好，不用逐条手动输入。"]
+    ],
+    trial: "免费试用 3 个月 · 不用绑卡",
+    download: "在 App Store 下载",
+    privacy: "隐私政策",
+    support: "支持"
+  },
+  en: {
+    title: "Kangaroo Family Calendar",
+    tag: "One shared calendar for the whole family. And for complex schedules, Muse can write them for you.",
+    soon: "Video coming soon",
+    points: [
+      ["One calendar for the whole family", "Parents, kids and grandparents on the same calendar, colour-coded by person. Change something once and everyone sees it — no round of phone calls."],
+      ["Every detail, right on the event", "Attach the school notice, tap the address to navigate, note what to bring, set repeats and reminders your way. More than a title — everything the family needs is there."],
+      ["Complex schedules, written by Muse", "A whole term of classes, fortnightly lessons, lunar birthdays — tell Muse once and it is scheduled, no item-by-item entry."]
+    ],
+    trial: "Free 3-month trial · No card required",
+    download: "Download on the App Store",
+    privacy: "Privacy policy",
+    support: "Support"
+  }
+};
+let lang = (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+function setLang(next) {
+  lang = next;
+  const c = COPY[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+  document.title = c.title + " — Kangaroo Family Calendar";
+  document.getElementById("title").textContent = c.title;
+  document.getElementById("tag").textContent = c.tag;
+  document.getElementById("trial").textContent = c.trial;
+  document.getElementById("download").textContent = c.download;
+  document.getElementById("privacy").textContent = c.privacy;
+  document.getElementById("support").textContent = c.support;
+  document.getElementById("points").innerHTML =
+    c.points.map(p => `<div class="point"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
+  const id = YOUTUBE_ID[lang];
+  document.getElementById("video").innerHTML = id
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Kangaroo Family Calendar" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+    : `<div class="soon"><div class="play">▶</div><div>${c.soon}</div></div>`;
+}
+setLang(lang);
+</script>
+</body>
+</html>
