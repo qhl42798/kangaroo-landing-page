@@ -81,7 +81,8 @@ const COPY = {
     support: "Support"
   }
 };
-let lang = (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+const langParam = new URLSearchParams(location.search).get("lang");
+let lang = (langParam === "en" || langParam === "zh") ? langParam : ((navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en");
 function setLang(next) {
   lang = next;
   const c = COPY[lang];
