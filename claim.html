@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPSC 家庭免费终身版 — 袋鼠历 Kangaroo Family Calendar</title>
+<meta name="description" content="Free lifetime Kangaroo Family Calendar for Knox Pymble Swimming Club families. KPSC 家庭免费领取袋鼠历终身版。">
+<meta property="og:title" content="KPSC 家庭免费终身版 · Free lifetime for KPSC families">
+<meta property="og:description" content="Kangaroo Family Calendar lifetime (worth A$39.99), free for Knox Pymble Swimming Club families.">
+<meta property="og:url" content="https://calendar.joeapps.au/claim.html">
+<meta property="og:image" content="https://calendar.joeapps.au/icon-256.jpg">
+<style>
+  :root{--mint:#dff3ec;--ink:#17352b;--accent:#f28c28;--card:#ffffff;--muted:#46665a;--line:#cfe5da;--err:#b3261e;--errbg:#fdecea;--okbg:#e7f6ee}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,var(--mint),#f7fbf9 55%);color:var(--ink)}
+  main{max-width:640px;margin:0 auto;padding:36px 20px 52px;text-align:center}
+  .icon{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 28px rgba(23,53,43,.18)}
+  .appname{margin:14px 0 0;font-size:15px;font-weight:600;color:var(--muted)}
+  h1{font-size:29px;line-height:1.3;margin:8px 0 10px;letter-spacing:.2px}
+  .tag{font-size:17px;line-height:1.55;margin:0 auto 18px;max-width:520px;color:#33584a}
+  .value{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:16px;padding:8px 18px;border-radius:999px;margin-bottom:22px}
+  .card{background:var(--card);border-radius:18px;padding:24px 20px;text-align:left;box-shadow:0 6px 22px rgba(23,53,43,.09)}
+  .card h2{font-size:17px;margin:0 0 14px}
+  .platforms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+  .platform{display:block;border:2px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;cursor:pointer;background:#fbfefd}
+  .platform input{position:absolute;opacity:0;pointer-events:none}
+  .platform .pname{display:block;font-size:17px;font-weight:700}
+  .platform .pnote{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4}
+  .platform.selected{border-color:var(--accent);background:#fff6ec}
+  .platform.disabled{opacity:.55;cursor:not-allowed;background:#f4f7f5}
+  label.field{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+  input[type=email]{width:100%;font-size:17px;padding:14px;border:2px solid var(--line);border-radius:12px;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none}
+  input[type=email]:focus{outline:none;border-color:var(--accent)}
+  .hp{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0}
+  .claim{width:100%;margin-top:18px;background:var(--accent);color:#fff;border:0;font-size:18px;font-weight:700;padding:16px;border-radius:14px;cursor:pointer}
+  .claim:disabled{opacity:.6;cursor:wait}
+  .fineprint{font-size:14px;line-height:1.6;color:var(--muted);margin:16px 0 0;text-align:center}
+  .msg{display:none;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55;margin-top:18px;text-align:left}
+  .msg.error{display:block;background:var(--errbg);color:var(--err)}
+  .success{display:none;text-align:left}
+  .success.show{display:block}
+  .success .okhead{font-size:20px;font-weight:800;text-align:center;margin:0 0 6px}
+  .success .oksub{font-size:15px;line-height:1.6;color:var(--muted);text-align:center;margin:0 0 18px}
+  .codelink{display:block;word-break:break-all;background:var(--okbg);border:2px dashed #8fc7ab;border-radius:12px;padding:14px 16px;font-size:15px;color:#14532d;text-decoration:none;text-align:center;font-weight:600}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .btn{display:block;text-align:center;text-decoration:none;font-size:16px;font-weight:700;padding:14px 10px;border-radius:12px;border:0;cursor:pointer}
+  .btn.copy{background:#fff;color:var(--ink);border:2px solid var(--line)}
+  .btn.download{background:#000;color:#fff}
+  .steps{margin:22px 0 0;padding-left:22px;font-size:15px;line-height:1.65;color:#33584a}
+  .steps li{margin-bottom:8px}
+  .lang{margin-top:26px;font-size:14px}
+  .lang button{border:0;background:none;color:#2b6b55;font-size:14px;cursor:pointer;padding:6px 8px}
+  footer{margin-top:30px;font-size:13px;color:#6b857b;line-height:1.7}
+  footer a{color:#2b6b55}
+  @media(max-width:560px){h1{font-size:25px}.platforms{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon-256.jpg" alt="Kangaroo Family Calendar icon">
+  <p class="appname" id="appname"></p>
+  <h1 id="title"></h1>
+  <p class="tag" id="tag"></p>
+  <div><span class="value" id="value"></span></div>
+
+  <section class="card" id="formCard">
+    <h2 id="choosePlatform"></h2>
+    <form id="claimForm" novalidate>
+      <div class="platforms">
+        <label class="platform selected" id="platformIos">
+          <input type="radio" name="platform" value="ios" checked>
+          <span class="pname">iPhone / iPad</span>
+          <span class="pnote" id="iosNote"></span>
+        </label>
+        <label class="platform disabled" id="platformAndroid" aria-disabled="true">
+          <input type="radio" name="platform" value="android" disabled>
+          <span class="pname">Android</span>
+          <span class="pnote" id="androidNote"></span>
+        </label>
+      </div>
+      <label class="field" for="email" id="emailLabel"></label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@example.com">
+      <!-- honeypot: real visitors never see or fill this -->
+      <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="claim" type="submit" id="claimBtn"></button>
+      <div class="msg" id="msg" role="alert"></div>
+      <p class="fineprint" id="fineprint"></p>
+    </form>
+  </section>
+
+  <section class="card success" id="successCard">
+    <p class="okhead" id="okHead"></p>
+    <p class="oksub" id="okSub"></p>
+    <a class="codelink" id="codeLink" href="#" target="_blank" rel="noopener"></a>
+    <div class="row">
+      <button class="btn copy" type="button" id="copyBtn"></button>
+      <a class="btn download" id="downloadBtn" href="https://apps.apple.com/au/app/id6837672170"></a>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <p class="fineprint" id="saveNote"></p>
+  </section>
+
+  <div class="lang"><button type="button" onclick="setLang('zh')">中文</button>·<button type="button" onclick="setLang('en')">English</button></div>
+  <footer>© Joe Apps · Kangaroo Family Calendar<br>
+  <a id="privacy" href="https://qhl42798.github.io/family-calendar-login/privacy.html"></a> ·
+  <a id="support" href="https://qhl42798.github.io/family-calendar-login/support.html"></a></footer>
+</main>
+<script>
+const CLAIM_ENDPOINT = "https://lhqmgwvjivrpenppscah.supabase.co/functions/v1/claim-code";
+const COPY = {
+  zh: {
+    appname: "袋鼠历 Kangaroo Family Calendar",
+    title: "KPSC 家庭免费终身版",
+    tag: "全家共用一份日历，跨平台同步，复杂日程 Muse 帮你写。Knox Pymble Swimming Club 全体家庭免费领取。",
+    value: "终身版价值 A$39.99 · KPSC 家庭免费",
+    choosePlatform: "1. 选择你的手机",
+    iosNote: "App Store 已上线，可立即领取",
+    androidNote: "即将推出 · 安卓正式版发布后开放领取",
+    emailLabel: "2. 填写邮箱（一户一次）",
+    claim: "免费领取终身版",
+    claiming: "领取中…",
+    fineprint: "每户家庭限领一次（以邮箱为准），一个终身版覆盖全家。领取截止日期：2027 年 2 月 28 日。",
+    okHead: "领取成功！",
+    okSub: "这是你的终身版兑换链接，请先保存好，再按下面步骤兑换：",
+    copy: "复制兑换链接",
+    copied: "已复制 ✓",
+    copyFailed: "复制失败，请长按链接手动复制",
+    download: "在 App Store 下载袋鼠历",
+    steps: [
+      "先点上方黑色按钮下载袋鼠历，注册账号并创建你的家庭（或加入家人已建好的家庭）。",
+      "然后回到这一页，点绿色兑换链接，按提示兑换终身版。",
+      "兑换成功后，全家所有成员都享有终身版，不用再付费。"
+    ],
+    saveNote: "兑换链接只显示这一次，建议截图或复制保存。链接丢了请联系我们，并附上领取时用的邮箱。",
+    privacy: "隐私政策",
+    support: "支持",
+    errors: {
+      already_claimed: "这个邮箱已经领取过了，每户家庭限领一次。如果没收到兑换链接或链接丢了，请联系我们并附上这个邮箱。",
+      sold_out: "很抱歉，本次免费名额已经领完了。",
+      invalid_email: "邮箱格式看起来不对，请检查后再试。",
+      android_coming_soon: "安卓版即将推出，正式发布后开放领取。现在可以先用 iPhone / iPad 领取。",
+      closed: "本次领取已经结束（截止日期 2027 年 2 月 28 日）。",
+      rate_limited: "操作太频繁了，请稍等一会儿再试。",
+      network: "网络出了点问题，请检查连接后重试。",
+      unknown: "领取失败，请稍后再试。如果一直失败，请联系我们。"
+    }
+  },
+  en: {
+    appname: "Kangaroo Family Calendar 袋鼠历",
+    title: "Free lifetime for KPSC families",
+    tag: "One shared calendar for the whole family, synced across platforms, with Muse to write complex schedules. Free for all Knox Pymble Swimming Club families.",
+    value: "Lifetime worth A$39.99 · Free for KPSC families",
+    choosePlatform: "1. Choose your phone",
+    iosNote: "On the App Store now — claim right away",
+    androidNote: "Coming soon · Opens when the Android app launches",
+    emailLabel: "2. Your email (one per household)",
+    claim: "Claim free lifetime",
+    claiming: "Claiming…",
+    fineprint: "One claim per household (by email); one lifetime covers the whole family. Claim by 28 February 2027.",
+    okHead: "You're in!",
+    okSub: "Here is your lifetime redemption link. Save it first, then follow the steps below:",
+    copy: "Copy redemption link",
+    copied: "Copied ✓",
+    copyFailed: "Copy failed — long-press the link to copy it manually",
+    download: "Download on the App Store",
+    steps: [
+      "Tap the black button above to download Kangaroo Family Calendar, register, and create your family (or join the family a family member already created).",
+      "Come back to this page and tap the green redemption link to redeem your lifetime.",
+      "Once redeemed, everyone in the family has lifetime access — no payment needed."
+    ],
+    saveNote: "This link is shown only once — screenshot it or copy it somewhere safe. If you lose it, contact us with the email you claimed with.",
+    privacy: "Privacy policy",
+    support: "Support",
+    errors: {
+      already_claimed: "This email has already claimed — one per household. If you never got your link or have lost it, contact us with this email address.",
+      sold_out: "Sorry, all free lifetime spots have been claimed.",
+      invalid_email: "That email doesn't look right — please check it and try again.",
+      android_coming_soon: "Android is coming soon and claiming opens at launch. For now, claim with an iPhone or iPad.",
+      closed: "This offer has closed (claim by 28 February 2027).",
+      rate_limited: "Too many attempts — please wait a little and try again.",
+      network: "Network problem — please check your connection and try again.",
+      unknown: "Claim failed — please try again shortly. If it keeps failing, contact us."
+    }
+  }
+};
+let lang = (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+let state = { sending: false, errorKey: null, codeUrl: null, copied: false };
+const $ = id => document.getElementById(id);
+
+function render() {
+  const c = COPY[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+  document.title = c.title + " — Kangaroo Family Calendar 袋鼠历";
+  $("appname").textContent = c.appname;
+  $("title").textContent = c.title;
+  $("tag").textContent = c.tag;
+  $("value").textContent = c.value;
+  $("choosePlatform").textContent = c.choosePlatform;
+  $("iosNote").textContent = c.iosNote;
+  $("androidNote").textContent = c.androidNote;
+  $("emailLabel").textContent = c.emailLabel;
+  $("claimBtn").textContent = state.sending ? c.claiming : c.claim;
+  $("claimBtn").disabled = state.sending;
+  $("fineprint").textContent = c.fineprint;
+  $("privacy").textContent = c.privacy;
+  $("support").textContent = c.support;
+  const msg = $("msg");
+  if (state.errorKey) {
+    msg.textContent = c.errors[state.errorKey] || c.errors.unknown;
+    msg.className = "msg error";
+  } else {
+    msg.textContent = "";
+    msg.className = "msg";
+  }
+  if (state.codeUrl) {
+    $("formCard").style.display = "none";
+    $("successCard").className = "card success show";
+    $("okHead").textContent = c.okHead;
+    $("okSub").textContent = c.okSub;
+    $("codeLink").href = state.codeUrl;
+    $("codeLink").textContent = state.codeUrl;
+    $("copyBtn").textContent = state.copied ? c.copied : c.copy;
+    $("downloadBtn").textContent = c.download;
+    $("steps").innerHTML = c.steps.map(s => "<li>" + s + "</li>").join("");
+    $("saveNote").textContent = c.saveNote;
+  }
+}
+function setLang(next) { lang = next; render(); }
+
+$("claimForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (state.sending || state.codeUrl) return;
+  const email = $("email").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    state.errorKey = "invalid_email";
+    render();
+    $("email").focus();
+    return;
+  }
+  state.sending = true;
+  state.errorKey = null;
+  render();
+  try {
+    const res = await fetch(CLAIM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        campaign: "kpsc",
+        platform: "ios",
+        email: email,
+        website: $("website").value
+      })
+    });
+    let data = null;
+    try { data = await res.json(); } catch (_) { /* non-JSON response */ }
+    if (data && data.ok && data.code_url) {
+      state.codeUrl = data.code_url;
+      state.errorKey = null;
+    } else if (data && data.error) {
+      state.errorKey = COPY[lang].errors[data.error] ? data.error : "unknown";
+    } else if (res.status === 429) {
+      state.errorKey = "rate_limited";
+    } else {
+      state.errorKey = "unknown";
+    }
+  } catch (_) {
+    state.errorKey = "network";
+  }
+  state.sending = false;
+  render();
+  if (state.codeUrl) window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+$("copyBtn").addEventListener("click", async () => {
+  if (!state.codeUrl) return;
+  try {
+    await navigator.clipboard.writeText(state.codeUrl);
+    state.copied = true;
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = state.codeUrl;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+    document.body.removeChild(ta);
+    state.copied = ok;
+    if (!ok) $("copyBtn").textContent = COPY[lang].copyFailed;
+  }
+  if (state.copied) {
+    render();
+    setTimeout(() => { state.copied = false; render(); }, 2500);
+  }
+});
+
+render();
+</script>
+</body>
+</html>
