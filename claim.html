@@ -269,7 +269,8 @@ render();
 // Lightweight page-view stats (own Supabase; no cookie, no IP stored).
 (function(){try{
 var ref="";try{ref=document.referrer?new URL(document.referrer).host:""}catch(e){}
-fetch("https://lhqmgwvjivrpenppscah.supabase.co/rest/v1/page_views",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable__3D5cpc22vNh4zMtGT075A_2G-zgBl8",Authorization:"Bearer sb_publishable__3D5cpc22vNh4zMtGT075A_2G-zgBl8","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({path:location.pathname,referrer_host:ref||null,device_type:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"mobile":"desktop",lang:(navigator.language||"").slice(0,20)||null})}).catch(function(){});
+var src=(new URLSearchParams(location.search).get("src")||"").toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(src))src="";
+fetch("https://lhqmgwvjivrpenppscah.supabase.co/rest/v1/page_views",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable__3D5cpc22vNh4zMtGT075A_2G-zgBl8",Authorization:"Bearer sb_publishable__3D5cpc22vNh4zMtGT075A_2G-zgBl8","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({path:location.pathname,source:src||null,referrer_host:ref||null,device_type:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"mobile":"desktop",lang:(navigator.language||"").slice(0,20)||null})}).catch(function(){});
 }catch(e){}})();
 </script>
 </body>
