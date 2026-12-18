@@ -57,13 +57,39 @@
   footer{margin-top:30px;font-size:13px;color:#6b857b;line-height:1.7}
   footer a{color:#2b6b55}
   @media(max-width:560px){h1{font-size:25px}.platforms{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
+
+/* claim-first: form in first screen, intro below (2026-12-19) */
+.intro-after{margin-top:26px}
+.intro-after .toplinks{margin:0 0 16px}
+.intro-after .tag{margin-bottom:16px}
+@media(max-width:560px){
+main{padding:14px 16px 44px}
+.brandrow{gap:10px}
+.brandrow .icon,.brandrow .kpsclogo{width:64px;height:64px}
+.brandrow .partnerlogo{width:auto;height:auto;max-width:150px;max-height:64px;padding:7px 9px}
+.brandrow .brandtext{width:152px;height:64px;padding:7px 9px}
+.brandname{font-size:24px;letter-spacing:4px}
+.brandsub{font-size:12px;letter-spacing:2px;margin-top:2px}
+.juscologo{max-height:64px;width:auto;max-width:200px}
+.brandrow .times{font-size:20px}
+.appname{margin:8px 0 0;font-size:13px}
+h1{font-size:23px;margin:5px 0 7px}
+.value,.spots{font-size:12.5px;padding:5px 11px;margin:0 0 7px;line-height:1.35}
+.card{padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin-bottom:11px}
+.platforms{margin-bottom:12px;gap:10px}
+.platform{padding:10px 7px}
+.pname{font-size:16px}
+.pnote{font-size:12px;line-height:1.35}
+label.field{font-size:14px;margin-bottom:6px}
+input[type=email]{padding:12px;font-size:16px}
+.claim{margin-top:12px;padding:13px;font-size:17px}
+}
 </style>
 </head>
 <body>
 <main>
-  <nav class="toplinks">
-    <a class="videolink" href="https://youtu.be/OEkXaeCSbQM" target="_blank" rel="noopener">▶ Watch the intro video</a>
-  </nav>
+  
   <div class="brandrow">
     <img class="kpsclogo" src="kpsc-logo.png" alt="Knox Pymble Swim Club logo">
     <span class="times">×</span>
@@ -71,7 +97,7 @@
   </div>
   <p class="appname" id="appname"></p>
   <h1 id="title"></h1>
-  <p class="tag" id="tag"></p>
+  
   <div><span class="value" id="value"></span></div>
 
   <section class="card" id="formCard">
@@ -112,7 +138,13 @@
     <p class="fineprint" id="saveNote"></p>
   </section>
 
-  <footer>© Joe Apps · Kangaroo Family Calendar<br>
+  <div class="intro-after">
+<nav class="toplinks">
+    <a class="videolink" href="https://youtu.be/OEkXaeCSbQM" target="_blank" rel="noopener">▶ Watch the intro video</a>
+  </nav>
+<p class="tag" id="tag"></p>
+</div>
+<footer>© Joe Apps · Kangaroo Family Calendar<br>
   <a id="privacy" href="https://qhl42798.github.io/family-calendar-login/privacy.html"></a> ·
   <a id="support" href="https://qhl42798.github.io/family-calendar-login/support.html"></a></footer>
 </main>
