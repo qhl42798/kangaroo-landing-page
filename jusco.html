@@ -21,6 +21,9 @@ h1{font-size:29px;line-height:1.3;margin:8px 0 10px}
 .tag{font-size:17px;line-height:1.55;margin:0 auto 18px;max-width:540px;color:#33584a}
 .spots{display:inline-block;background:#fff;border:2px solid var(--accent);color:#b35f0e;font-weight:800;font-size:16px;padding:7px 16px;border-radius:999px;margin:-10px 0 22px}
 .value{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:16px;padding:8px 18px;border-radius:999px;margin-bottom:22px}
+/* top pills: English one line, Chinese one line, centred — no random wrapping */
+.value,.spots{border-radius:18px;line-height:1.45;max-width:100%;text-align:center}
+.value .en,.value .zh2,.spots .en,.spots .zh2{display:block;white-space:nowrap}
 .card{background:#fff;border-radius:18px;padding:24px 20px;text-align:left;box-shadow:0 6px 22px rgba(23,53,43,.09);margin-bottom:18px}
 .card h2{font-size:17px;margin:0 0 14px}
 .points{margin:0;padding-left:22px;font-size:15px;line-height:1.65;color:#33584a}.points li{margin-bottom:8px}
@@ -75,7 +78,7 @@ main{padding:14px 16px 44px}
 .brandrow .times{font-size:20px}
 .appname{margin:8px 0 0;font-size:13px}
 h1{font-size:23px;margin:5px 0 7px}
-.value,.spots{font-size:12.5px;padding:5px 11px;margin:0 0 7px;line-height:1.35}
+.value,.spots{font-size:clamp(10px,3.2vw,12.5px);letter-spacing:-.3px;padding:6px 11px;margin:0 0 7px;line-height:1.45}
 .card{padding:16px;margin-bottom:14px}
 .card h2{font-size:16px;margin-bottom:11px}
 .platforms{margin-bottom:12px;gap:10px}
@@ -91,10 +94,10 @@ input[type=email]{padding:12px;font-size:16px}
 <div class="brandrow"><img class="juscologo" src="jusco-logo.jpg" alt="吉之岛 Jusco Supermarket"><span class="times">×</span><img class="icon" src="icon-256.jpg" alt="Kangaroo Family Calendar icon"></div>
 <p class="appname">Kangaroo Family Calendar · 袋鼠历</p>
 <h1>Spend $59+ at Jusco, get Kangaroo lifetime free<span class="h1zh">吉之岛结账满 $59，免费送袋鼠历终身版</span></h1>
-<div><span class="value" style="background:#be1818">New Year gift · Claim by 9 February 2027 · 新春福利 · 2027 年 2 月 9 日前领取</span></div>
+<div><span class="value" style="background:#be1818"><span class="en">New Year gift · Claim by 9 February 2027</span><span class="zh2">新春福利 · 2027 年 2 月 9 日前领取</span></span></div>
 
-<div><span class="value">Lifetime worth A$39.99 · Free with $59+ spend · 原价 A$39.99 · 满 $59 免费送</span></div>
-<div><span class="spots" id="spotsLeft">Only 200 free spots · 200 left · 限量 200 份 · 还剩 200 份</span></div>
+<div><span class="value"><span class="en">Lifetime worth A$39.99 · Free with $59+ spend</span><span class="zh2">原价 A$39.99 · 满 $59 免费送</span></span></div>
+<div><span class="spots" id="spotsLeft"><span class="en">Only 200 free spots · 200 left</span><span class="zh2">限量 200 份 · 还剩 200 份</span></span></div>
 
 <section class="card" id="formCard"><h2 class="sectionhead">Register &amp; claim · 登记兑换</h2><h2>1. Choose your phone · 选择手机系统</h2>
 <form id="claimForm" novalidate>
@@ -145,7 +148,7 @@ let state={sending:false,errorKey:null,codeUrl:null,copied:false,platform:"ios",
 const $=id=>document.getElementById(id);
 function render(){
  const spots=$("spotsLeft");
- if(spots)spots.textContent=state.ended||state.remaining<=0?("All "+TOTAL_SPOTS+" free spots claimed · 已领完"):("Only "+TOTAL_SPOTS+" free spots · "+state.remaining+" left · 限量 "+TOTAL_SPOTS+" 份 · 还剩 "+state.remaining+" 份");
+ if(spots)spots.innerHTML=state.ended||state.remaining<=0?('<span class="en">All '+TOTAL_SPOTS+' free spots claimed</span><span class="zh2">已领完</span>'):('<span class="en">Only '+TOTAL_SPOTS+' free spots · '+state.remaining+' left</span><span class="zh2">限量 '+TOTAL_SPOTS+' 份 · 还剩 '+state.remaining+' 份</span>');
  $("iosNote").textContent=CLAIM_OPEN?"On the App Store now — claim right away · 已上架，可立即领取":"Coming soon — claiming not open yet · 即将开放，暂未开始领取";
  $("androidNote").textContent=CLAIM_OPEN?"On Google Play now — claim right away · 已上架，可立即领取":"Coming soon · Opens when the Android app launches · 即将开放，安卓版上线后领取";
  $("platformIos").className="platform"+(state.platform==="ios"?" selected":"");
