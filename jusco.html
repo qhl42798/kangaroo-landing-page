@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spend $59+ at Jusco, get Kangaroo lifetime free — Kangaroo Family Calendar 袋鼠历</title>
-<meta name="description" content="Spend $59+ at Jusco, get Kangaroo lifetime free. 吉之岛结账满 $59，免费送袋鼠历终身版">
+<title>Lunar New Year gift: Spend $59+ at Jusco, get Kangaroo lifetime free — Kangaroo Family Calendar 袋鼠历</title>
+<meta name="description" content="Lunar New Year gift — spend $59+ at Jusco, get Kangaroo lifetime free. Claim by 9 February 2027. 新春福利：吉之岛结账满 $59，免费送袋鼠历终身版，2027 年 2 月 9 日前领取">
 <meta property="og:title" content="Spend $59+ at Jusco, get Kangaroo lifetime free">
 <meta property="og:description" content="Kangaroo Family Calendar lifetime (worth A$39.99). 吉之岛结账满 $59，免费送袋鼠历终身版">
 <meta property="og:url" content="https://calendar.joeapps.au/jusco.html">
@@ -85,6 +85,7 @@ input[type=email]{padding:12px;font-size:16px}
 <div class="brandrow"><img class="juscologo" src="jusco-logo.jpg" alt="吉之岛 Jusco Supermarket"><span class="times">×</span><img class="icon" src="icon-256.jpg" alt="Kangaroo Family Calendar icon"></div>
 <p class="appname">Kangaroo Family Calendar · 袋鼠历</p>
 <h1>Spend $59+ at Jusco, get Kangaroo lifetime free</h1>
+<div><span class="value" style="background:#be1818">Lunar New Year gift · Claim by 9 February 2027 · 新春福利 · 2027 年 2 月 9 日前领取</span></div>
 
 <div><span class="value">Lifetime worth A$39.99 · Free with $59+ spend · 原价 A$39.99 · 满 $59 免费送</span></div>
 <div><span class="spots" id="spotsLeft">Only 200 free spots · 200 left · 限量 200 份</span></div>
@@ -100,7 +101,7 @@ input[type=email]{padding:12px;font-size:16px}
 <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="claim" type="submit" id="claimBtn"></button>
 <div class="msg" id="msg" role="alert"></div>
-<p class="fineprint">One claim per household (by email); one lifetime covers the whole family. Only 200 free spots for Jusco shoppers with $59+ spend · Claim by 28 February 2027.<br>每户限领一份（按邮箱）；一份终身版全家都能用。吉之岛满 $59 顾客限量 200 份 · 2027 年 2 月 28 日前领取。</p>
+<p class="fineprint">One claim per household (by email); one lifetime covers the whole family. Only 200 free spots for Jusco shoppers with $59+ spend · Claim by 9 February 2027 (three days after Lunar New Year).<br>每户限领一份（按邮箱）；一份终身版全家都能用。吉之岛满 $59 顾客限量 200 份 · 新春福利，2027 年 2 月 9 日前领取（春节后三天截止）。</p>
 </form></section>
 <section class="card success" id="successCard">
 <p class="okhead">You're in! · 领取成功！</p><p class="oksub">Here is your lifetime redemption link. Save it first, then follow the steps below:<br>这是你的终身兑换链接，先保存好，再按下面步骤操作：</p>
@@ -112,7 +113,7 @@ input[type=email]{padding:12px;font-size:16px}
 </section>
 <div class="intro-after">
 <nav class="toplinks" style="gap:10px;flex-wrap:wrap"><a class="videolink" href="https://youtu.be/OEkXaeCSbQM" target="_blank" rel="noopener">▶ Watch the intro video</a><a class="videolink" href="https://youtu.be/GyXYFE3d1AA" target="_blank" rel="noopener">▶ 看介绍视频</a></nav>
-<p class="tag">A gift for Jusco Supermarket shoppers at Carlingford Village: spend $59+, ask our cashier for a claim card, then claim one shared calendar for kids' classes, pick-ups and family plans — synced across iPhone &amp; Android, shared by the whole family.<br>吉之岛 Carlingford Village 顾客专享：结账满 $59，向收银员领取领取卡，即可领取全家共享日历：孩子课表、接送、全家安排一处搞定，iPhone 与安卓同步，终身免费。</p>
+<p class="tag">A Lunar New Year gift for Jusco Supermarket shoppers at Carlingford Village: spend $59+, ask our cashier for a claim card, then claim one shared calendar for kids' classes, pick-ups and family plans — synced across iPhone &amp; Android, shared by the whole family.<br>吉之岛 Carlingford Village 新春福利：结账满 $59，向收银员领取领取卡，即可领取全家共享日历：孩子课表、接送、全家安排一处搞定，iPhone 与安卓同步，终身免费。</p>
 <section class="card"><h2>The smart family calendar · 智能家庭日历</h2><ul class="points">
 <li>One shared family calendar, synced across iPhone &amp; Android<br><span class="zh">一个全家共享日历，iPhone 与安卓同步</span></li>
 <li>Rich details — notes, navigation, attachments, custom repeats, end dates, colour for everyone<br><span class="zh">详情丰富——备注、导航、附件、自定义重复、结束日期，每个人都有自己的颜色</span></li>
@@ -147,7 +148,7 @@ function render(){
  btn.textContent=state.ended||state.remaining<=0?"Offer ended · 活动已结束":!CLAIM_OPEN?"Coming soon — not open yet · 即将开放":state.sending?"Claiming… 领取中…":"Claim free lifetime · 免费领取终身版";
  const msg=$("msg");
  if(state.ended||state.remaining<=0){msg.textContent=ENDED_TEXT;msg.className="msg info";}
- else if(!CLAIM_OPEN){msg.textContent="Claiming is not open yet — please check back soon. Claim by 28 February 2027. 领取暂未开放，请稍后再来。2027 年 2 月 28 日前领取。";msg.className="msg info";}
+ else if(!CLAIM_OPEN){msg.textContent="Claiming is not open yet — please check back soon. Lunar New Year gift: claim by 9 February 2027. 领取暂未开放，请稍后再来。新春福利：2027 年 2 月 9 日前领取。";msg.className="msg info";}
  else if(state.errorKey){msg.textContent=ERRORS[state.errorKey]||ERRORS.unknown;msg.className="msg error";}
  else{msg.textContent="";msg.className="msg";}
  if(state.codeUrl){
