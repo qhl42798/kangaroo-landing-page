@@ -31,7 +31,6 @@
   .lang{display:inline-flex;background:rgba(255,255,255,.82);border:1px solid rgba(23,53,43,.14);border-radius:999px;padding:4px;box-shadow:0 4px 16px rgba(23,53,43,.07)}
   .lang button{border:0;background:transparent;color:#33584a;font-size:15px;font-weight:600;cursor:pointer;padding:8px 16px;border-radius:999px}
   .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
-  .trust{margin:14px auto 0;max-width:560px;font-size:15px;line-height:1.55;color:#46665a}
   .partners{margin-top:38px;padding-top:28px;border-top:1px solid rgba(23,53,43,.12)}
   .partners h2{font-size:13px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:#7d968b;margin:0 0 18px}
   .partner-wall{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
@@ -55,7 +54,6 @@
     <a class="btn" id="download-play" href="https://play.google.com/store/apps/details?id=com.joe.familycalendar"></a>
   </div>
   <p class="android" id="android"></p>
-  <p class="trust" id="trust"></p>
   <section class="partners">
     <h2 id="partners-title"></h2>
     <div class="partner-wall">
@@ -84,7 +82,6 @@ const COPY = {
     download: "在 App Store 下载",
     downloadPlay: "Google Play 下载（内测中）",
     android: "安卓版内测中，正式发布后即可在 Google Play 下载",
-    trust: "由悉尼一位爸爸为自己家开发，家里每天都在用。有问题，能找到人。",
     privacy: "隐私政策",
     partners: "社区合作伙伴",
     support: "支持"
@@ -103,7 +100,6 @@ const COPY = {
     download: "Download on the App Store",
     downloadPlay: "Get it on Google Play (closed testing)",
     android: "Android is in closed testing — coming to Google Play at launch",
-    trust: "Built by a Sydney dad for his own family — and used at home every day. If you need help, there is a real person to ask.",
     privacy: "Privacy policy",
     partners: "Community partners",
     support: "Support"
@@ -132,7 +128,6 @@ function setLang(next) {
   document.getElementById("download").textContent = c.download;
   document.getElementById("download-play").textContent = c.downloadPlay;
   document.getElementById("android").textContent = c.android;
-  document.getElementById("trust").textContent = c.trust;
   document.getElementById("privacy").textContent = c.privacy;
   document.getElementById("partners-title").textContent = c.partners;
   document.getElementById("support").textContent = c.support;
