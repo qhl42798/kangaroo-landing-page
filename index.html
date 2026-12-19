@@ -31,8 +31,8 @@
   .lang{display:inline-flex;background:rgba(255,255,255,.82);border:1px solid rgba(23,53,43,.14);border-radius:999px;padding:4px;box-shadow:0 4px 16px rgba(23,53,43,.07)}
   .lang button{border:0;background:transparent;color:#33584a;font-size:15px;font-weight:600;cursor:pointer;padding:8px 16px;border-radius:999px}
   .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
-  .partners{margin-top:38px;padding-top:28px;border-top:1px solid rgba(23,53,43,.12)}
-  .partners h2{font-size:13px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:#7d968b;margin:0 0 18px}
+  .partners{margin:4px 0 26px;padding-top:24px;border-top:1px solid rgba(23,53,43,.12)}
+  .partners h2{font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7d968b;margin:0 0 18px}
   .partner-wall{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
   .partner{background:#fff;border-radius:18px;padding:16px 30px;box-shadow:0 4px 16px rgba(23,53,43,.07);display:flex;align-items:center;justify-content:center;min-height:118px}
   .partner img{height:86px;width:auto;display:block}
@@ -48,18 +48,18 @@
   <p class="tag" id="tag"></p>
   <div class="video" id="video"></div>
   <section class="points" id="points"></section>
-  <p class="trial" id="trial"></p>
-  <div class="btns">
-    <a class="btn" id="download" href="https://apps.apple.com/au/app/id6837672170"></a>
-    <a class="btn" id="download-play" href="https://play.google.com/store/apps/details?id=com.joe.familycalendar"></a>
-  </div>
-  <p class="android" id="android"></p>
   <section class="partners">
     <h2 id="partners-title"></h2>
     <div class="partner-wall">
       <div class="partner"><img src="love-heart-logo.png" alt="The Love Heart"></div>
     </div>
   </section>
+  <p class="trial" id="trial"></p>
+  <div class="btns">
+    <a class="btn" id="download" href="https://apps.apple.com/au/app/id6837672170"></a>
+    <a class="btn" id="download-play" href="https://play.google.com/store/apps/details?id=com.joe.familycalendar"></a>
+  </div>
+  <p class="android" id="android"></p>
   <footer>© Joe Apps · Kangaroo Family Calendar<br>
   <a id="privacy" href="https://calendar.joeapps.au/privacy.html"></a> ·
   <a id="support" href="https://calendar.joeapps.au/support.html"></a></footer>
@@ -83,7 +83,7 @@ const COPY = {
     downloadPlay: "Google Play 下载（内测中）",
     android: "安卓版内测中，正式发布后即可在 Google Play 下载",
     privacy: "隐私政策",
-    partners: "社区合作伙伴",
+    partners: "本地幼儿园、俱乐部和商家推荐",
     support: "支持"
   },
   en: {
@@ -101,7 +101,7 @@ const COPY = {
     downloadPlay: "Get it on Google Play (closed testing)",
     android: "Android is in closed testing — coming to Google Play at launch",
     privacy: "Privacy policy",
-    partners: "Community partners",
+    partners: "Recommended by local kindergartens, clubs & businesses",
     support: "Support"
   }
 };
