@@ -27,7 +27,11 @@
   .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .btn{display:inline-block;background:#000;color:#fff;text-decoration:none;font-size:18px;font-weight:600;padding:15px 30px;border-radius:14px;flex:1 1 240px;max-width:320px}
   .android{margin:14px 0 0;font-size:15px;color:#46665a}
-  .lang{margin-top:26px;font-size:14px}.lang button{border:0;background:none;color:#2b6b55;font-size:14px;cursor:pointer;padding:6px 8px}
+  .langbar{display:flex;justify-content:flex-end;margin:-18px 0 18px}
+  .lang{display:inline-flex;background:rgba(255,255,255,.82);border:1px solid rgba(23,53,43,.14);border-radius:999px;padding:4px;box-shadow:0 4px 16px rgba(23,53,43,.07)}
+  .lang button{border:0;background:transparent;color:#33584a;font-size:15px;font-weight:600;cursor:pointer;padding:8px 16px;border-radius:999px}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .trust{margin:14px auto 0;max-width:560px;font-size:15px;line-height:1.55;color:#46665a}
   .partners{margin-top:38px;padding-top:28px;border-top:1px solid rgba(23,53,43,.12)}
   .partners h2{font-size:13px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:#7d968b;margin:0 0 18px}
   .partner-wall{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
@@ -39,6 +43,7 @@
 </head>
 <body>
 <main>
+  <div class="langbar"><div class="lang" role="group" aria-label="Language / 语言"><button id="lang-zh" type="button" onclick="setLang('zh')" aria-pressed="false">中文</button><button id="lang-en" type="button" onclick="setLang('en')" aria-pressed="false">English</button></div></div>
   <img class="icon" src="icon-256.jpg" alt="Kangaroo Family Calendar icon">
   <h1 id="title"></h1>
   <p class="tag" id="tag"></p>
@@ -50,13 +55,13 @@
     <a class="btn" id="download-play" href="https://play.google.com/store/apps/details?id=com.joe.familycalendar"></a>
   </div>
   <p class="android" id="android"></p>
+  <p class="trust" id="trust"></p>
   <section class="partners">
     <h2 id="partners-title"></h2>
     <div class="partner-wall">
       <div class="partner"><img src="love-heart-logo.png" alt="The Love Heart"></div>
     </div>
   </section>
-  <div class="lang"><button onclick="setLang('zh')">中文</button>·<button onclick="setLang('en')">English</button></div>
   <footer>© Joe Apps · Kangaroo Family Calendar<br>
   <a id="privacy" href="https://qhl42798.github.io/family-calendar-login/privacy.html"></a> ·
   <a id="support" href="https://qhl42798.github.io/family-calendar-login/support.html"></a></footer>
@@ -67,45 +72,57 @@ const YOUTUBE_ID = { zh: "-8KYl4yZyy0", en: "hCZjXvXAwIA" };
 const COPY = {
   zh: {
     title: "袋鼠历",
-    tag: "全家共用一个日历。复杂的日程，还可以让 Muse 帮你写。",
+    tag: "孩子课表、学校通知、接送安排，全家看同一份日历。iPhone 与安卓同步，复杂日程一句话交给 Muse 写。",
     soon: "宣传视频即将上线",
     points: [
-      ["全家共用一份日历", "iPhone 与安卓跨平台同步（安卓内测中）。"],
-      ["细节丰富", "备注、导航、附件、自定义重复、结束日期，每个人都有自己的颜色。"],
-      ["更注重隐私", "每条日程都能选谁可以看。"],
-      ["Muse-ready to connect", "一句话告诉你的 AI 助理——孩子的课程、工作、家庭安排，全部写好。"]
+      ["每个孩子一种颜色", "钢琴、游泳、舞蹈、学校活动一眼分清；每个孩子、每学期单独重复和提醒，不漏课、不忘接。"],
+      ["学校通知不用手动抄", "连接 Muse 后，把课表和通知发给它，它帮你写进日历，并处理重复、结束日期和临时改课。"],
+      ["全家不在同一个系统，也能同步", "爸妈、爷爷奶奶用 iPhone 或安卓，都看同一份家庭日历，不用再靠群聊转发和截图确认。"],
+      ["只给该看的人看", "每条日程可选择谁能看；备注、导航、附件、语音备忘和多次提醒都放在同一处。"]
     ],
     trial: "免费试用 3 个月 · 不用绑卡",
     download: "在 App Store 下载",
     downloadPlay: "Google Play 下载（内测中）",
     android: "安卓版内测中，正式发布后即可在 Google Play 下载",
+    trust: "由悉尼一位爸爸为自己家开发，家里每天都在用。有问题，能找到人。",
     privacy: "隐私政策",
     partners: "社区合作伙伴",
     support: "支持"
   },
   en: {
     title: "Kangaroo Family Calendar",
-    tag: "One shared calendar for the whole family. And for complex schedules, Muse can write them for you.",
+    tag: "Kids’ classes, school notices and pickups in one family calendar — synced across iPhone and Android, with Muse ready to write the complex schedules for you.",
     soon: "Video coming soon",
     points: [
-      ["One shared family calendar", "Synced across iPhone & Android (Android in closed testing)."],
-      ["Rich details", "Notes, navigation, attachments, custom repeats, end dates, colour for everyone."],
-      ["More privacy", "Choose exactly who can see each event."],
-      ["Muse-ready to connect", "One sentence to your AI assistant — kids' classes, work, family plans, all written in."]
+      ["A colour for each child", "Piano, swimming, dance and school events at a glance — with separate repeats and reminders for each child, each term."],
+      ["No more copying school notices by hand", "Connect Muse and send it a term timetable or notice; it writes the events in, including repeats, end dates and one-off changes."],
+      ["One calendar, even across iPhone and Android", "Parents and grandparents see the same family schedule, without forwarding screenshots and checking group chats."],
+      ["Only the right people see each event", "Choose who can see every event, with notes, navigation, attachments, voice memos and multiple reminders in one place."]
     ],
     trial: "Free 3-month trial · No card required",
     download: "Download on the App Store",
     downloadPlay: "Get it on Google Play (closed testing)",
     android: "Android is in closed testing — coming to Google Play at launch",
+    trust: "Built by a Sydney dad for his own family — and used at home every day. If you need help, there is a real person to ask.",
     privacy: "Privacy policy",
     partners: "Community partners",
     support: "Support"
   }
 };
 const langParam = new URLSearchParams(location.search).get("lang");
-let lang = (langParam === "en" || langParam === "zh") ? langParam : ((navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en");
+let storedLang = null;
+try { storedLang = localStorage.getItem("kangaroo-lang"); } catch (e) {}
+let lang = (langParam === "en" || langParam === "zh") ? langParam
+  : (storedLang === "en" || storedLang === "zh") ? storedLang
+  : ((navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en");
 function setLang(next) {
   lang = next;
+  try { localStorage.setItem("kangaroo-lang", lang); } catch (e) {}
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  history.replaceState(null, "", url);
+  document.getElementById("lang-zh").setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+  document.getElementById("lang-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
   const c = COPY[lang];
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
   document.title = c.title + " — Kangaroo Family Calendar";
@@ -115,6 +132,7 @@ function setLang(next) {
   document.getElementById("download").textContent = c.download;
   document.getElementById("download-play").textContent = c.downloadPlay;
   document.getElementById("android").textContent = c.android;
+  document.getElementById("trust").textContent = c.trust;
   document.getElementById("privacy").textContent = c.privacy;
   document.getElementById("partners-title").textContent = c.partners;
   document.getElementById("support").textContent = c.support;
