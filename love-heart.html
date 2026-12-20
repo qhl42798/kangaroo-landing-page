@@ -205,9 +205,6 @@ function render() {
   if (state.ended || state.remaining <= 0) {
     msg.textContent = "This offer has already ended.";
     msg.className = "msg info";
-  } else if (!CLAIM_OPEN) {
-    msg.textContent = "Claiming opens when the Android app launches — please check back then. Claim by 28 February 2027.";
-    msg.className = "msg info";
   } else if (state.errorKey) {
     msg.textContent = ERRORS[state.errorKey] || ERRORS.unknown;
     msg.className = "msg error";
