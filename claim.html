@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free lifetime for KPSC families — Kangaroo Family Calendar</title>
+<title>A special New Year gift — Kangaroo Family Calendar</title>
 <meta name="description" content="A club benefit for Knox Pymble Swimming Club families: free lifetime Kangaroo Family Calendar.">
-<meta property="og:title" content="Free lifetime for KPSC families">
+<meta property="og:title" content="A special New Year gift">
 <meta property="og:description" content="Kangaroo Family Calendar lifetime (worth A$39.99), free for Knox Pymble Swimming Club families.">
 <meta property="og:url" content="https://calendar.joeapps.au/claim.html">
 <meta property="og:image" content="https://calendar.joeapps.au/icon-256.jpg">
@@ -21,7 +21,9 @@
   .brandrow .times{font-size:26px;font-weight:700;color:var(--muted)}
   .kpsclogo{height:128px;width:128px;object-fit:contain;border-radius:16px;box-shadow:0 10px 28px rgba(23,53,43,.18)}
   .icon{width:128px;height:128px;border-radius:22px;box-shadow:0 10px 28px rgba(23,53,43,.18)}
-  .appname{margin:14px 0 0;font-size:15px;font-weight:600;color:var(--muted)}
+  .appname{margin:14px 0 0;font-size:24px;font-weight:800;color:var(--ink);line-height:1.25}
+  .slogan{margin:4px 0 0;font-size:15px;font-weight:600;color:#2b6b55}
+  .spots{display:inline-block;background:#fff;border:2px solid var(--accent);color:#b35f0e;font-weight:800;font-size:16px;padding:7px 16px;border-radius:999px;margin:0 0 14px}
   h1{font-size:29px;line-height:1.3;margin:8px 0 10px;letter-spacing:.2px}
   .tag{font-size:17px;line-height:1.55;margin:0 auto 18px;max-width:520px;color:#33584a}
   .value{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:16px;padding:8px 18px;border-radius:999px;margin-bottom:22px}
@@ -74,7 +76,7 @@ main{padding:14px 16px 44px}
 .brandsub{font-size:12px;letter-spacing:2px;margin-top:2px}
 .juscologo{max-height:64px;width:auto;max-width:200px}
 .brandrow .times{font-size:20px}
-.appname{margin:8px 0 0;font-size:13px}
+.appname{margin:8px 0 0;font-size:21px}
 h1{font-size:23px;margin:5px 0 7px}
 .value,.spots{font-size:12.5px;padding:5px 11px;margin:0 0 7px;line-height:1.35}
 .card{padding:16px;margin-bottom:14px}
@@ -99,10 +101,11 @@ input[type=email]{padding:12px;font-size:16px}
     <img class="icon" src="icon-256.jpg" alt="Kangaroo Family Calendar icon">
   </div>
   <p class="appname" id="appname"></p>
+  <p class="slogan">Time in order, life in ease</p>
   <h1 id="title"></h1>
-  
+
   <div><span class="value" id="value"></span></div>
-  <p class="giftline">A gift prepared for Knox Pymble Swimming Club families — your club is a trusted partner.</p>
+  <div><span class="spots">Claim by 28 February 2027</span></div>
 
   <section class="card" id="formCard">
     <h2 id="choosePlatform"></h2>
@@ -147,11 +150,12 @@ input[type=email]{padding:12px;font-size:16px}
     <a class="videolink" href="https://youtu.be/hCZjXvXAwIA" target="_blank" rel="noopener">▶ Watch the intro video</a>
   </nav>
 <p class="tag" id="tag"></p>
-<section class="card"><h2>The smart family calendar</h2><ul class="points">
-<li>One shared family calendar, synced across iPhone &amp; Android</li>
-<li>Rich details — notes, navigation, attachments, custom repeats, end dates, colour for everyone</li>
-<li>More privacy — choose exactly who can see each event</li>
-<li><strong>Muse-ready to connect.</strong> One sentence to your AI assistant — kids' classes, work, family plans, all written in.</li>
+<section class="card"><h2>Time in order, life in ease</h2><ul class="points">
+<li><strong>Children's schedules, fast entry</strong> — School notices &amp; activities, after-school classes, piano and swimming — send to Muse, added to the family calendar in one sentence.</li>
+<li><strong>Schedule changes, smart help</strong> — Timetable needs changing? Make-up class to arrange? Tell Muse to check clashes, recommend a suitable time, done in one go.</li>
+<li><strong>Family schedule, live sync</strong> — iPhone and Android share one family calendar; any change, the whole family sees it straight away.</li>
+<li><strong>Privacy, visible as needed</strong> — Choose who can view each event; personal schedules stay perfectly protected.</li>
+<li><strong>More details</strong> — Voice memos, lunar calendar, bilingual interface, colour for everyone, notes, navigation, attachments, multiple reminders, flexible repeats &amp; end dates.</li>
 </ul></section>
 </div>
 <footer>© Joe Apps · Kangaroo Family Calendar<br>
@@ -162,12 +166,12 @@ input[type=email]{padding:12px;font-size:16px}
 const CLAIM_ENDPOINT = "https://lhqmgwvjivrpenppscah.supabase.co/functions/v1/claim-code";
 const COPY = {
     appname: "Kangaroo Family Calendar",
-    title: "Free lifetime for KPSC families",
-    tag: "A club benefit for Knox Pymble Swimming Club families: one shared calendar for the whole family, synced across platforms, with Muse to write complex schedules. Free for every KPSC family.",
+    title: "A special New Year gift",
+    tag: "A gift for KPSC families: choose iPhone or Android, register with your email, and redeem your free lifetime in the matching store.",
     value: "Lifetime worth A$39.99 · Free for KPSC families",
     choosePlatform: "1. Choose your phone",
     iosNote: "On the App Store now — claim right away",
-    androidNote: "Coming soon · Opens when the Android app launches",
+    androidNote: "Coming soon",
     emailLabel: "2. Your email (one per household)",
     claim: "Claim free lifetime",
     claiming: "Claiming…",
@@ -188,9 +192,9 @@ const COPY = {
     support: "Support",
     errors: {
       already_claimed: "This email has already claimed — one per household. If you never got your link or have lost it, contact us with this email address.",
-      sold_out: "Sorry, all free lifetime spots have been claimed.",
+      sold_out: "Sorry, all free lifetime gifts have been claimed.",
       invalid_email: "That email doesn't look right — please check it and try again.",
-      android_coming_soon: "Android is coming soon and claiming opens at launch. For now, claim with an iPhone or iPad.",
+      android_coming_soon: "Android is coming soon. For now, claim with an iPhone or iPad.",
       closed: "This offer has closed (claim by 28 February 2027).",
       rate_limited: "Too many attempts — please wait a little and try again.",
       network: "Network problem — please check your connection and try again.",
