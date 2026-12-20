@@ -86,7 +86,7 @@ input[type=email]{padding:12px;font-size:16px}
 <h1>A special New Year gift</h1>
 
 <div><span class="value">Lifetime worth A$39.99 · Free for Easy Plate customers</span></div>
-<div><span class="spots" id="spotsLeft">First 50 families · Claim by 28 February 2027</span></div>
+<div><span class="spots" id="spotsLeft">First 50 families · 50 left · Claim by 28 February 2027</span></div>
 
 <section class="card" id="formCard"><h2>1. Choose your phone</h2>
 <form id="claimForm" novalidate>
@@ -126,20 +126,29 @@ input[type=email]{padding:12px;font-size:16px}
 // Flip CLAIM_OPEN to true (and seed the easy-plate ios/android pools) to open.
 const CLAIM_OPEN=false;
 const CAMPAIGN="easy-plate";
+const TOTAL_SPOTS=50;
+// Counter: POST {action:"status",campaign} to CLAIM_ENDPOINT returns
+// {ok:true,total,remaining,ended} (remaining = cap - claimed, both
+// platforms). Until the easy-plate campaign row / code pools exist the
+// status call returns ok:false and the page shows the full 50 left.
+const ENDED_TEXT="This offer has already ended — all 50 free spots have been claimed. Please watch for other offers.";
 const CLAIM_ENDPOINT="https://lhqmgwvjivrpenppscah.supabase.co/functions/v1/claim-code";
-const ERRORS={already_claimed:"This email has already claimed — one per household. If you never got your link or have lost it, contact us with this email address.",sold_out:"Sorry, all free lifetime spots have been claimed.",invalid_email:"That email doesn't look right — please check it and try again.",android_coming_soon:"Android claiming opens when the Android app launches. Please check back then.",closed:"This offer has closed (claim by 28 February 2027).",rate_limited:"Too many attempts — please wait a little and try again.",network:"Network problem — please check your connection and try again.",unknown:"Claim failed — please try again shortly. If it keeps failing, contact us."};
-let state={sending:false,errorKey:null,codeUrl:null,copied:false,platform:"ios"};
+const ERRORS={already_claimed:"This email has already claimed — one per household. If you never got your link or have lost it, contact us with this email address.",sold_out:"This offer has already ended — all 50 free spots have been claimed. Please watch for other offers.",invalid_email:"That email doesn't look right — please check it and try again.",android_coming_soon:"Android claiming opens when the Android app launches. Please check back then.",closed:"This offer has closed (claim by 28 February 2027).",rate_limited:"Too many attempts — please wait a little and try again.",network:"Network problem — please check your connection and try again.",unknown:"Claim failed — please try again shortly. If it keeps failing, contact us."};
+let state={sending:false,errorKey:null,codeUrl:null,copied:false,platform:"ios",remaining:TOTAL_SPOTS,ended:false};
 const $=id=>document.getElementById(id);
 function render(){
+ const spots=$("spotsLeft");
+ if(spots)spots.textContent=state.ended||state.remaining<=0?"All 50 free spots claimed":("First "+TOTAL_SPOTS+" families · "+state.remaining+" left · Claim by 28 February 2027");
  $("iosNote").textContent=CLAIM_OPEN?"On the App Store now — claim right away":"Coming soon";
  $("androidNote").textContent=CLAIM_OPEN?"On Google Play now — claim right away":"Coming soon";
  $("platformIos").className="platform"+(state.platform==="ios"?" selected":"");
  $("platformAndroid").className="platform"+(state.platform==="android"?" selected":"");
- $("email").disabled=!CLAIM_OPEN||state.sending;
- const btn=$("claimBtn");btn.disabled=!CLAIM_OPEN||state.sending;
- btn.textContent=!CLAIM_OPEN?"Coming soon":state.sending?"Claiming…":"Claim free lifetime";
+ $("email").disabled=!CLAIM_OPEN||state.sending||state.ended||state.remaining<=0;
+ const btn=$("claimBtn");btn.disabled=!CLAIM_OPEN||state.sending||state.ended||state.remaining<=0;
+ btn.textContent=state.ended||state.remaining<=0?"Offer ended":!CLAIM_OPEN?"Coming soon":state.sending?"Claiming…":"Claim free lifetime";
  const msg=$("msg");
- if(state.errorKey){msg.textContent=ERRORS[state.errorKey]||ERRORS.unknown;msg.className="msg error";}
+ if(state.ended||state.remaining<=0){msg.textContent=ENDED_TEXT;msg.className="msg info";}
+ else if(state.errorKey){msg.textContent=ERRORS[state.errorKey]||ERRORS.unknown;msg.className="msg error";}
  else{msg.textContent="";msg.className="msg";}
  if(state.codeUrl){
   $("formCard").style.display="none";$("successCard").className="card success show";
@@ -160,8 +169,8 @@ $("claimForm").addEventListener("submit",async e=>{
  try{
   const res=await fetch(CLAIM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({campaign:CAMPAIGN,platform:state.platform,email:email,website:$("website").value})});
   let data=null;try{data=await res.json();}catch(_){}
-  if(data&&data.ok&&data.code_url)state.codeUrl=data.code_url;
-  else if(data&&data.error)state.errorKey=ERRORS[data.error]?data.error:"unknown";
+  if(data&&data.ok&&data.code_url){state.codeUrl=data.code_url;if(typeof data.remaining==="number")state.remaining=Math.max(0,Math.min(TOTAL_SPOTS,data.remaining));else if(state.remaining>0)state.remaining--;if(state.remaining<=0)state.ended=true;}
+  else if(data&&data.error){state.errorKey=ERRORS[data.error]?data.error:"unknown";if(data.error==="sold_out"||data.error==="closed"){state.ended=true;state.remaining=0;}}
   else state.errorKey=res.status===429?"rate_limited":"unknown";
  }catch(_){state.errorKey="network";}
  state.sending=false;render();
@@ -173,6 +182,7 @@ $("copyBtn").addEventListener("click",async()=>{
  if(state.copied){render();setTimeout(()=>{state.copied=false;render();},2500);}
 });
 render();
+fetch(CLAIM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"status",campaign:CAMPAIGN})}).then(r=>r.json()).then(d=>{if(d&&d.ok){if(typeof d.remaining==="number")state.remaining=Math.max(0,Math.min(TOTAL_SPOTS,d.remaining));if(d.ended||state.remaining<=0)state.ended=true;render();}}).catch(()=>{});
 </script>
 <script>
 (function(){try{var ref="";try{ref=document.referrer?new URL(document.referrer).host:""}catch(e){}
