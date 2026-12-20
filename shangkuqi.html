@@ -87,7 +87,7 @@ input[type=email]{padding:12px;font-size:16px}
 <h1>A special New Year gift · 特别新年礼物</h1>
 
 <div><span class="value">Lifetime worth A$39.99 · Free for Shangkuqi customers<br>原价 A$39.99 · 尚酷奇顾客免费</span></div>
-<div><span class="spots" id="spotsLeft">Claim by 28 February 2027 · 2027 年 2 月 28 日前领取</span></div>
+<div><span class="spots" id="spotsLeft">First 50 families · 50 left · Claim by 28 February 2027<br>前50户 · 剩50份 · 2027 年 2 月 28 日前领取</span></div>
 
 <section class="card" id="formCard"><h2>1. Choose your phone · 选择手机系统</h2>
 <form id="claimForm" novalidate>
@@ -128,15 +128,18 @@ input[type=email]{padding:12px;font-size:16px}
 const CLAIM_OPEN=false;
 const CAMPAIGN="shangkuqi";
 const TOTAL_SPOTS=50;
-// Internal cap only — not shown on the page; external copy shows the deadline.
-const ENDED_TEXT="This offer has ended. 活动已结束。";
+// First 50 shown externally with a live counter (Joe 2026-12-20), same
+// as Easy Plate: status action returns remaining = cap - claimed (both
+// platforms); until the shangkuqi campaign row / pools exist it returns
+// ok:false and the page shows the full 50 left.
+const ENDED_TEXT="This offer has already ended — all 50 free spots have been claimed. Please watch for other offers. 活动已结束，50份免费终身版已领完，请留意其他活动。";
 const CLAIM_ENDPOINT="https://lhqmgwvjivrpenppscah.supabase.co/functions/v1/claim-code";
-const ERRORS={already_claimed:"This email has already claimed — one per household. If you never got your link or have lost it, contact us with this email address. 此邮箱已领取过，一户一份。如未收到或遗失链接，请用此邮箱联系我们。",sold_out:"Sorry, all free lifetime spots have been claimed. 抱歉，免费终身版已领完。",invalid_email:"That email doesn't look right — please check it and try again. 邮箱格式不对，请检查后重试。",android_coming_soon:"Android is coming soon. 安卓版即将推出。",closed:"This offer has already ended. Please watch for other offers. 活动已结束，请留意其他活动。",rate_limited:"Too many attempts — please wait a little and try again. 尝试次数过多，请稍后再试。",network:"Network problem — please check your connection and try again. 网络有问题，请检查连接后重试。",unknown:"Claim failed — please try again shortly. If it keeps failing, contact us. 领取失败，请稍后再试；仍失败请联系我们。"};
+const ERRORS={already_claimed:"This email has already claimed — one per household. If you never got your link or have lost it, contact us with this email address. 此邮箱已领取过，一户一份。如未收到或遗失链接，请用此邮箱联系我们。",sold_out:"This offer has already ended — all 50 free spots have been claimed. Please watch for other offers. 活动已结束，50份免费终身版已领完，请留意其他活动。",invalid_email:"That email doesn't look right — please check it and try again. 邮箱格式不对，请检查后重试。",android_coming_soon:"Android is coming soon. 安卓版即将推出。",closed:"This offer has already ended. Please watch for other offers. 活动已结束，请留意其他活动。",rate_limited:"Too many attempts — please wait a little and try again. 尝试次数过多，请稍后再试。",network:"Network problem — please check your connection and try again. 网络有问题，请检查连接后重试。",unknown:"Claim failed — please try again shortly. If it keeps failing, contact us. 领取失败，请稍后再试；仍失败请联系我们。"};
 let state={sending:false,errorKey:null,codeUrl:null,copied:false,platform:"ios",remaining:TOTAL_SPOTS,ended:false};
 const $=id=>document.getElementById(id);
 function render(){
  const spots=$("spotsLeft");
- if(spots)spots.textContent=state.ended||state.remaining<=0?"This offer has ended · 活动已结束":"Claim by 28 February 2027 · 2027 年 2 月 28 日前领取";
+ if(spots)spots.innerHTML=state.ended||state.remaining<=0?"All 50 free spots claimed · 50份已领完":("First "+TOTAL_SPOTS+" families · "+state.remaining+" left · Claim by 28 February 2027<br>前"+TOTAL_SPOTS+"户 · 剩"+state.remaining+"份 · 2027 年 2 月 28 日前领取");
  $("iosNote").textContent=CLAIM_OPEN?"On the App Store now — claim right away · 已上架，可立即领取":"Coming soon · 即将开放";
  $("androidNote").textContent=CLAIM_OPEN?"On Google Play now — claim right away · 已上架，可立即领取":"Coming soon · 即将开放";
  $("platformIos").className="platform"+(state.platform==="ios"?" selected":"");
@@ -167,7 +170,7 @@ $("claimForm").addEventListener("submit",async e=>{
  try{
   const res=await fetch(CLAIM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({campaign:CAMPAIGN,platform:state.platform,email:email,website:$("website").value})});
   let data=null;try{data=await res.json();}catch(_){}
-  if(data&&data.ok&&data.code_url){state.codeUrl=data.code_url;if(typeof data.remaining==="number")state.remaining=data.remaining;else if(state.remaining>0)state.remaining--;if(state.remaining<=0)state.ended=true;}
+  if(data&&data.ok&&data.code_url){state.codeUrl=data.code_url;if(typeof data.remaining==="number")state.remaining=Math.max(0,Math.min(TOTAL_SPOTS,data.remaining));else if(state.remaining>0)state.remaining--;if(state.remaining<=0)state.ended=true;}
   else if(data&&data.error){state.errorKey=ERRORS[data.error]?data.error:"unknown";if(data.error==="sold_out"||data.error==="closed"){state.ended=true;state.remaining=0;}}
   else state.errorKey=res.status===429?"rate_limited":"unknown";
  }catch(_){state.errorKey="network";}
@@ -180,7 +183,7 @@ $("copyBtn").addEventListener("click",async()=>{
  if(state.copied){render();setTimeout(()=>{state.copied=false;render();},2500);}
 });
 render();
-if(CLAIM_OPEN){fetch(CLAIM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"status",campaign:CAMPAIGN})}).then(r=>r.json()).then(d=>{if(d&&d.ok){if(typeof d.remaining==="number")state.remaining=Math.max(0,Math.min(TOTAL_SPOTS,d.remaining));if(d.ended||state.remaining<=0)state.ended=true;render();}}).catch(()=>{});}
+fetch(CLAIM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"status",campaign:CAMPAIGN})}).then(r=>r.json()).then(d=>{if(d&&d.ok){if(typeof d.remaining==="number")state.remaining=Math.max(0,Math.min(TOTAL_SPOTS,d.remaining));if(d.ended||state.remaining<=0)state.ended=true;render();}}).catch(()=>{});
 </script>
 <script>
 (function(){try{var ref="";try{ref=document.referrer?new URL(document.referrer).host:""}catch(e){}var src=(new URLSearchParams(location.search).get("src")||"").toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(src))src="";
