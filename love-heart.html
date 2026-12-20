@@ -166,9 +166,12 @@ input[type=email]{padding:12px;font-size:16px}
 // Unified iPhone/Android registration page, locked until Android launches
 // and the love-heart ios/android pools are seeded. Flip CLAIM_OPEN to true
 // then — no other page change needed.
+// Cap is 200 total claims across platforms (Joe, 2026-12-20): seed the
+// claim_campaigns row with cap = 200. The number is never shown to parents;
+// the page only shows the 28 February 2027 deadline.
 const CLAIM_OPEN = false;
 const CAMPAIGN = "love-heart";
-const TOTAL_SPOTS = 100;
+const TOTAL_SPOTS = 200;
 const CLAIM_ENDPOINT = "https://lhqmgwvjivrpenppscah.supabase.co/functions/v1/claim-code";
 const ERRORS = {
   already_claimed: "This email has already claimed — one per household. If you never got your link or have lost it, contact us with this email address.",
