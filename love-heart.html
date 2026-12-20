@@ -162,13 +162,16 @@ input[type=email]{padding:12px;font-size:16px}
   <a href="https://calendar.joeapps.au/support.html">Support</a></footer>
 </main>
 <script>
-// Unified iPhone/Android registration page, locked until Android launches
-// and the love-heart ios/android pools are seeded. Flip CLAIM_OPEN to true
-// then — no other page change needed.
-// Cap is 200 total claims across platforms (Joe, 2026-12-20): seed the
-// claim_campaigns row with cap = 200. The number is never shown to parents;
-// the page only shows the 28 February 2027 deadline.
-const CLAIM_OPEN = false;
+// Unified iPhone/Android registration page. iPhone claiming opened
+// 2026-12-20 (Joe: 把兑换页的苹果兑换打开) with Nikki's 100 iOS codes seeded;
+// Android stays Coming soon until Play production launches and the android
+// pool is seeded — then flip ANDROID_CLAIM_OPEN and the backend
+// claim_campaigns.android_enabled together.
+// Cap is 200 total claims across platforms (Joe, 2026-12-20), iPhone side
+// 100 codes only (Joe declined another 100). The number is never shown to
+// parents; the page only shows the 28 February 2027 deadline.
+const IOS_CLAIM_OPEN = true;
+const ANDROID_CLAIM_OPEN = false;
 const CAMPAIGN = "love-heart";
 const TOTAL_SPOTS = 200;
 const CLAIM_ENDPOINT = "https://lhqmgwvjivrpenppscah.supabase.co/functions/v1/claim-code";
@@ -190,15 +193,16 @@ function render() {
   if (spots) spots.textContent = state.ended || state.remaining <= 0
     ? "This offer has closed"
     : "Claim by 28 February 2027";
-  $("iosNote").textContent = CLAIM_OPEN ? "On the App Store now — claim right away" : "Coming soon — claiming not open yet";
-  $("androidNote").textContent = CLAIM_OPEN ? "On Google Play now — claim right away" : "Coming soon · Opens when the Android app launches";
+  $("iosNote").textContent = IOS_CLAIM_OPEN ? "On the App Store now — claim right away" : "Coming soon — claiming not open yet";
+  $("androidNote").textContent = ANDROID_CLAIM_OPEN ? "On Google Play now — claim right away" : "Coming soon · Opens when the Android app launches";
+  const platformOpen = state.platform === "ios" ? IOS_CLAIM_OPEN : ANDROID_CLAIM_OPEN;
   $("platformIos").className = "platform" + (state.platform === "ios" ? " selected" : "");
   $("platformAndroid").className = "platform" + (state.platform === "android" ? " selected" : "");
-  $("email").disabled = !CLAIM_OPEN || state.sending || state.ended || state.remaining <= 0;
+  $("email").disabled = state.sending || state.ended || state.remaining <= 0;
   const btn = $("claimBtn");
-  btn.disabled = !CLAIM_OPEN || state.sending || state.ended || state.remaining <= 0;
+  btn.disabled = !platformOpen || state.sending || state.ended || state.remaining <= 0;
   btn.textContent = state.ended || state.remaining <= 0 ? "Offer ended"
-    : !CLAIM_OPEN ? "Coming soon — not open yet"
+    : !platformOpen ? (state.platform === "android" ? "Android coming soon" : "Coming soon — not open yet")
     : state.sending ? "Claiming…" : "Claim free lifetime";
   const msg = $("msg");
   if (state.ended || state.remaining <= 0) {
@@ -237,7 +241,8 @@ document.querySelectorAll('input[name=platform]').forEach(r => r.addEventListene
 
 $("claimForm").addEventListener("submit", async e => {
   e.preventDefault();
-  if (!CLAIM_OPEN || state.sending || state.codeUrl || state.ended || state.remaining <= 0) return;
+  const platformOpen = state.platform === "ios" ? IOS_CLAIM_OPEN : ANDROID_CLAIM_OPEN;
+  if (!platformOpen || state.sending || state.codeUrl || state.ended || state.remaining <= 0) return;
   const email = $("email").value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     state.errorKey = "invalid_email";
@@ -308,7 +313,7 @@ $("copyBtn").addEventListener("click", async () => {
 });
 
 render();
-if (CLAIM_OPEN) {
+if (IOS_CLAIM_OPEN || ANDROID_CLAIM_OPEN) {
   fetch(CLAIM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action: "status", campaign: CAMPAIGN }) })
     .then(r => r.json()).then(d => {
