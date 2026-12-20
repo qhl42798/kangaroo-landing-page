@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free lifetime for Love Heart Android families — Kangaroo Family Calendar</title>
-<meta name="description" content="A New Year gift for Love Heart families: free lifetime Kangaroo Family Calendar for Android households.">
-<meta property="og:title" content="Free lifetime for Love Heart Android families">
-<meta property="og:description" content="Kangaroo Family Calendar lifetime (worth A$39.99), free for Love Heart Android families.">
+<title>Free lifetime for Love Heart families — Kangaroo Family Calendar</title>
+<meta name="description" content="A gift for Love Heart families: free lifetime Kangaroo Family Calendar for iPhone and Android households.">
+<meta property="og:title" content="Free lifetime for Love Heart families">
+<meta property="og:description" content="Kangaroo Family Calendar lifetime (worth A$39.99), free for Love Heart families.">
 <meta property="og:url" content="https://calendar.joeapps.au/love-heart.html">
 <meta property="og:image" content="https://calendar.joeapps.au/icon-256.jpg">
 <style>
@@ -85,6 +85,13 @@ input[type=email]{padding:12px;font-size:16px}
 .claim{margin-top:12px;padding:13px;font-size:17px}
 }
 .giftline{margin:12px auto 0;max-width:520px;font-size:15px;line-height:1.5;color:#33584a;font-weight:600}
+.slogan{margin:4px 0 0;font-size:16px;font-weight:700;color:#2b6b55}
+.spots{display:inline-block;background:#fff;border:2px solid var(--accent);color:#b35f0e;font-weight:800;font-size:16px;padding:7px 16px;border-radius:999px;margin:0 0 14px}
+.platforms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.platforms .platform{margin-bottom:0;cursor:pointer;border-color:var(--line);background:#fbfefd}
+.platforms .platform.selected{border-color:var(--accent);background:#fff6ec}
+.platform input{position:absolute;opacity:0;pointer-events:none}
+@media(max-width:560px){.spots{font-size:12.5px;padding:5px 11px}}
 </style>
 </head>
 <body>
@@ -96,43 +103,41 @@ input[type=email]{padding:12px;font-size:16px}
     <img class="icon" src="icon-256.jpg" alt="Kangaroo Family Calendar icon">
   </div>
   <p class="appname">Kangaroo Family Calendar</p>
-  <h1>Free lifetime for Love Heart Android families</h1>
+  <p class="slogan">Time in order, life in ease</p>
+  <h1>Free lifetime for Love Heart families</h1>
   
   <div><span class="value">Lifetime worth A$39.99 · Free for Love Heart families</span></div>
 <p class="giftline">A gift prepared for Love Heart families — Love Heart is a trusted partner.</p>
+  <div><span class="spots" id="spotsLeft">Only 100 free spots · 100 left</span></div>
 
   
 
   <section class="card" id="formCard">
-    <h2>Claim your Android code</h2>
+    <h2>1. Choose your phone</h2>
     <form id="claimForm" novalidate>
-      <div class="platform" aria-label="Android">
-        <span class="pname">Android</span>
-        <span class="pnote" id="androidNote"></span>
+      <div class="platforms">
+        <label class="platform selected" id="platformIos"><input type="radio" name="platform" value="ios" checked><span class="pname">iPhone / iPad</span><span class="pnote" id="iosNote"></span></label>
+        <label class="platform" id="platformAndroid"><input type="radio" name="platform" value="android"><span class="pname">Android</span><span class="pnote" id="androidNote"></span></label>
       </div>
-      <label class="field" for="email">Your email (one per household)</label>
+      <label class="field" for="email">2. Your email (one per household)</label>
       <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@example.com">
       <!-- honeypot: real visitors never see or fill this -->
       <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="claim" type="submit" id="claimBtn"></button>
       <div class="msg" id="msg" role="alert"></div>
-      <p class="fineprint">One claim per household (by email); one lifetime covers the whole family. Limited codes available · Claim by 28 February 2027.</p>
+      <p class="fineprint">One claim per household (by email); one lifetime covers the whole family. Only 100 free spots for Love Heart families · Claim by 28 February 2027.</p>
     </form>
   </section>
 
   <section class="card success" id="successCard">
     <p class="okhead">You're in!</p>
-    <p class="oksub">Here is your Android lifetime redemption link. Save it first, then follow the steps below:</p>
+    <p class="oksub">Here is your lifetime redemption link. Save it first, then follow the steps below:</p>
     <a class="codelink" id="codeLink" href="#" target="_blank" rel="noopener"></a>
     <div class="row">
       <button class="btn copy" type="button" id="copyBtn">Copy redemption link</button>
-      <a class="btn download" id="downloadBtn" href="https://play.google.com/store/apps/details?id=com.joe.familycalendar">Download on Google Play</a>
+      <a class="btn download" id="downloadBtn" href="#"></a>
     </div>
-    <ol class="steps">
-      <li>Tap the black button above to download Kangaroo Family Calendar on Google Play, register, and create your family (or join the family a family member already created).</li>
-      <li>Come back to this page and tap the green redemption link to redeem your lifetime.</li>
-      <li>Once redeemed, everyone in the family has lifetime access — no payment needed.</li>
-    </ol>
+    <ol class="steps" id="steps"></ol>
     <p class="fineprint">Already redeemed before creating your family? Open the app, go to the subscription page and tap Restore purchases — your lifetime will be linked to your family.</p>
     <p class="fineprint">This link is shown only once — screenshot it or copy it somewhere safe. If you lose it, contact us with the email you claimed with.</p>
   </section>
@@ -141,14 +146,15 @@ input[type=email]{padding:12px;font-size:16px}
 <nav class="toplinks">
     <a class="videolink" href="https://youtu.be/hCZjXvXAwIA" target="_blank" rel="noopener">▶ Watch the intro video</a>
   </nav>
-<p class="tag">A New Year gift for Love Heart families. Your Apple code already covers your whole family free — this page is for Android households who need an Android code instead.</p>
+<p class="tag">A gift for Love Heart families: choose iPhone or Android, register with your email, and redeem your free lifetime in the matching store.</p>
 <section class="card">
-    <h2>The smart family calendar</h2>
+    <h2>Time in order, life in ease</h2>
     <ul class="points">
-      <li>One shared family calendar, synced across iPhone &amp; Android</li>
-      <li>Rich details — notes, navigation, attachments, custom repeats, end dates, colour for everyone</li>
-      <li>More privacy — choose exactly who can see each event</li>
-      <li><strong>Muse-ready to connect.</strong> One sentence to your AI assistant — kids' classes, work, family plans, all written in.</li>
+      <li><strong>Children's schedules, fast entry</strong> — School notices &amp; activities, after-school classes, piano and swimming — send to Muse, added to the family calendar in one sentence.</li>
+      <li><strong>Schedule changes, smart help</strong> — Timetable needs changing? Make-up class to arrange? Tell Muse to check clashes, recommend a suitable time, done in one go.</li>
+      <li><strong>Family schedule, live sync</strong> — iPhone and Android share one family calendar; any change, the whole family sees it straight away.</li>
+      <li><strong>Privacy, visible as needed</strong> — Choose who can view each event; personal schedules stay perfectly protected.</li>
+      <li><strong>More details</strong> — Voice memos, lunar calendar, bilingual interface, colour for everyone, notes, navigation, attachments, multiple reminders, flexible repeats &amp; end dates.</li>
     </ul>
   </section>
 </div>
@@ -157,14 +163,16 @@ input[type=email]{padding:12px;font-size:16px}
   <a href="https://calendar.joeapps.au/support.html">Support</a></footer>
 </main>
 <script>
-// Android code pool is not generated yet: keep the full claim flow in place
-// but locked. Flip CLAIM_OPEN to true (and seed the love-heart/android pool)
-// when the Android app launches — no other page change needed.
+// Unified iPhone/Android registration page, locked until Android launches
+// and the love-heart ios/android pools are seeded. Flip CLAIM_OPEN to true
+// then — no other page change needed.
 const CLAIM_OPEN = false;
+const CAMPAIGN = "love-heart";
+const TOTAL_SPOTS = 100;
 const CLAIM_ENDPOINT = "https://lhqmgwvjivrpenppscah.supabase.co/functions/v1/claim-code";
 const ERRORS = {
   already_claimed: "This email has already claimed — one per household. If you never got your link or have lost it, contact us with this email address.",
-  sold_out: "Sorry, all free lifetime spots have been claimed.",
+  sold_out: "Sorry, all 100 free lifetime spots have been claimed.",
   invalid_email: "That email doesn't look right — please check it and try again.",
   android_coming_soon: "Android claiming opens when the Android app launches. Please check back then.",
   closed: "This offer has closed (claim by 28 February 2027).",
@@ -172,21 +180,30 @@ const ERRORS = {
   network: "Network problem — please check your connection and try again.",
   unknown: "Claim failed — please try again shortly. If it keeps failing, contact us."
 };
-let state = { sending: false, errorKey: null, codeUrl: null, copied: false };
+let state = { sending: false, errorKey: null, codeUrl: null, copied: false, platform: "ios", remaining: TOTAL_SPOTS, ended: false };
 const $ = id => document.getElementById(id);
 
 function render() {
-  $("androidNote").textContent = CLAIM_OPEN
-    ? "On Google Play now — claim right away"
-    : "Coming soon · Opens when the Android app launches";
-  $("email").disabled = !CLAIM_OPEN || state.sending;
+  const spots = $("spotsLeft");
+  if (spots) spots.textContent = state.ended || state.remaining <= 0
+    ? "All 100 free spots claimed"
+    : "Only " + TOTAL_SPOTS + " free spots · " + state.remaining + " left";
+  $("iosNote").textContent = CLAIM_OPEN ? "On the App Store now — claim right away" : "Coming soon — claiming not open yet";
+  $("androidNote").textContent = CLAIM_OPEN ? "On Google Play now — claim right away" : "Coming soon · Opens when the Android app launches";
+  $("platformIos").className = "platform" + (state.platform === "ios" ? " selected" : "");
+  $("platformAndroid").className = "platform" + (state.platform === "android" ? " selected" : "");
+  $("email").disabled = !CLAIM_OPEN || state.sending || state.ended || state.remaining <= 0;
   const btn = $("claimBtn");
-  btn.disabled = !CLAIM_OPEN || state.sending;
-  btn.textContent = !CLAIM_OPEN ? "Coming soon — not open yet"
+  btn.disabled = !CLAIM_OPEN || state.sending || state.ended || state.remaining <= 0;
+  btn.textContent = state.ended || state.remaining <= 0 ? "Offer ended"
+    : !CLAIM_OPEN ? "Coming soon — not open yet"
     : state.sending ? "Claiming…" : "Claim free lifetime";
   const msg = $("msg");
-  if (!CLAIM_OPEN) {
-    msg.textContent = "Android claiming is not open yet. It opens when the Android app launches — please check back then. Claim by 28 February 2027.";
+  if (state.ended || state.remaining <= 0) {
+    msg.textContent = "This offer has already ended — all 100 free spots have been claimed.";
+    msg.className = "msg info";
+  } else if (!CLAIM_OPEN) {
+    msg.textContent = "Claiming opens when the Android app launches — please check back then. Claim by 28 February 2027.";
     msg.className = "msg info";
   } else if (state.errorKey) {
     msg.textContent = ERRORS[state.errorKey] || ERRORS.unknown;
@@ -201,12 +218,27 @@ function render() {
     $("codeLink").href = state.codeUrl;
     $("codeLink").textContent = state.codeUrl;
     $("copyBtn").textContent = state.copied ? "Copied ✓" : "Copy redemption link";
+    const dl = $("downloadBtn");
+    if (state.platform === "android") {
+      dl.href = "https://play.google.com/store/apps/details?id=com.joe.familycalendar";
+      dl.textContent = "Download on Google Play";
+    } else {
+      dl.href = "https://apps.apple.com/au/app/id6837672170";
+      dl.textContent = "Download on the App Store";
+    }
+    $("steps").innerHTML = [
+      "Tap the green redemption link above to redeem in your store — the app downloads automatically.",
+      "Open Kangaroo Family Calendar, register, and create your family (or join the family a family member already created).",
+      "Once redeemed, everyone in the family has lifetime access — no payment needed."
+    ].map(x => "<li>" + x + "</li>").join("");
   }
 }
 
+document.querySelectorAll('input[name=platform]').forEach(r => r.addEventListener("change", () => { state.platform = r.value; render(); }));
+
 $("claimForm").addEventListener("submit", async e => {
   e.preventDefault();
-  if (!CLAIM_OPEN || state.sending || state.codeUrl) return;
+  if (!CLAIM_OPEN || state.sending || state.codeUrl || state.ended || state.remaining <= 0) return;
   const email = $("email").value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     state.errorKey = "invalid_email";
@@ -222,8 +254,8 @@ $("claimForm").addEventListener("submit", async e => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        campaign: "love-heart",
-        platform: "android",
+        campaign: CAMPAIGN,
+        platform: state.platform,
         email: email,
         website: $("website").value
       })
@@ -233,8 +265,12 @@ $("claimForm").addEventListener("submit", async e => {
     if (data && data.ok && data.code_url) {
       state.codeUrl = data.code_url;
       state.errorKey = null;
+      if (typeof data.remaining === "number") state.remaining = data.remaining;
+      else if (state.remaining > 0) state.remaining--;
+      if (state.remaining <= 0) state.ended = true;
     } else if (data && data.error) {
       state.errorKey = ERRORS[data.error] ? data.error : "unknown";
+      if (data.error === "sold_out" || data.error === "closed") { state.ended = true; state.remaining = 0; }
     } else if (res.status === 429) {
       state.errorKey = "rate_limited";
     } else {
@@ -273,12 +309,24 @@ $("copyBtn").addEventListener("click", async () => {
 });
 
 render();
+if (CLAIM_OPEN) {
+  fetch(CLAIM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "status", campaign: CAMPAIGN }) })
+    .then(r => r.json()).then(d => {
+      if (d && d.ok) {
+        if (typeof d.remaining === "number") state.remaining = Math.max(0, Math.min(TOTAL_SPOTS, d.remaining));
+        if (d.ended || state.remaining <= 0) state.ended = true;
+        render();
+      }
+    }).catch(() => {});
+}
 </script>
 <script>
 // Lightweight page-view stats (own Supabase; no cookie, no IP stored).
 (function(){try{
 var ref="";try{ref=document.referrer?new URL(document.referrer).host:""}catch(e){}
-fetch("https://lhqmgwvjivrpenppscah.supabase.co/rest/v1/page_views",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable__3D5cpc22vNh4zMtGT075A_2G-zgBl8",Authorization:"Bearer sb_publishable__3D5cpc22vNh4zMtGT075A_2G-zgBl8","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({path:location.pathname,referrer_host:ref||null,device_type:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"mobile":"desktop",lang:(navigator.language||"").slice(0,20)||null})}).catch(function(){});
+var src=(new URLSearchParams(location.search).get("src")||"").toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(src))src="";
+fetch("https://lhqmgwvjivrpenppscah.supabase.co/rest/v1/page_views",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable__3D5cpc22vNh4zMtGT075A_2G-zgBl8",Authorization:"Bearer sb_publishable__3D5cpc22vNh4zMtGT075A_2G-zgBl8","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({path:location.pathname,source:src||null,referrer_host:ref||null,device_type:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"mobile":"desktop",lang:(navigator.language||"").slice(0,20)||null})}).catch(function(){});
 }catch(e){}})();
 </script>
 </body>
