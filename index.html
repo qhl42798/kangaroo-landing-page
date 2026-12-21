@@ -24,6 +24,10 @@
   .point{background:var(--card);border-radius:16px;padding:18px 14px;text-align:left;box-shadow:0 4px 16px rgba(23,53,43,.07)}
   .point b{display:block;margin-bottom:6px;font-size:16px}.point span{font-size:14px;line-height:1.5;color:#46665a}
   .point:last-child{grid-column:1/-1}
+  .core{background:linear-gradient(180deg,#fff7ec,#ffffff);border:1px solid rgba(242,140,40,.35);border-radius:18px;padding:22px 20px;margin:0 0 26px;text-align:left;box-shadow:0 6px 20px rgba(23,53,43,.08)}
+  .core .badge{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;letter-spacing:.6px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .core h2{font-size:22px;margin:0 0 8px}
+  .core p{font-size:15px;line-height:1.65;color:#46665a;margin:0}
   .trial{font-weight:700;font-size:18px;margin:8px 0 16px}
   .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .btn{display:inline-block;background:#000;color:#fff;text-decoration:none;font-size:18px;font-weight:600;padding:15px 30px;border-radius:14px;flex:1 1 240px;max-width:320px}
@@ -55,6 +59,7 @@
   <div class="topbar"><div class="brand"><img class="icon" src="icon-256.jpg" alt="Kangaroo Family Calendar icon"><div class="brand-text"><h1 id="title"></h1><p class="tag" id="tag"></p></div></div><div class="langbar"><div class="lang" role="group" aria-label="Language / 语言"><button id="lang-zh" type="button" onclick="setLang('zh')" aria-pressed="false">中文</button><button id="lang-en" type="button" onclick="setLang('en')" aria-pressed="false">English</button></div></div></div>
   <div class="video" id="video"></div>
   <section class="points" id="points"></section>
+  <section class="core" id="core"></section>
   <section class="partners">
     <h2 id="partners-title"></h2>
     <div class="partner-wall">
@@ -86,6 +91,9 @@ const COPY = {
       ["隐私保护，按需可见", "每条日程，可选谁能查看，个人日程，完美保护。"],
       ["更多细节，为你打造", "语音备忘、农历、中英双语、每人专属颜色、备注、导航、附件、多次提醒、灵活重复与截至日期。"]
     ],
+    coreBadge: "2.0 即将推出",
+    coreTitle: "一个日历，多个圈子",
+    coreBody: "Apple 和 Google 日历分享的是整个日历：一个圈子一个日历，来回切换。袋鼠历 2.0 把家庭、工作、健身放在同一条时间线上，每条活动单独决定谁能看——经理只看工作活动，妈妈只看家庭活动。不用建多个日历，不用切换。",
     trial: "免费试用 3 个月 · 不用绑卡",
     download: "在 App Store 下载",
     downloadPlay: "Google Play 下载（内测中）",
@@ -106,6 +114,9 @@ const COPY = {
       ["Privacy, visible as needed", "Choose who can view each event; personal schedules stay perfectly protected."],
       ["More details, made for you", "Voice memos, lunar calendar, bilingual interface, colour for everyone, notes, navigation, attachments, multiple reminders, flexible repeats & end dates."]
     ],
+    coreBadge: "Coming in 2.0",
+    coreTitle: "One calendar, many circles",
+    coreBody: "Apple and Google calendars share a whole calendar at a time — one calendar per circle, switching between them. Kangaroo 2.0 keeps family, work and fitness on one timeline, and each event decides who can see it. Your manager sees work events, your mum sees family events. No extra calendars, no switching.",
     trial: "Free 3-month trial · No card required",
     download: "Download on the App Store",
     downloadPlay: "Get it on Google Play (closed testing)",
@@ -143,6 +154,7 @@ function setLang(next) {
   document.getElementById("partners-title").textContent = c.partners;
   document.getElementById("love-heart-hint").textContent = c.partnerHint;
   document.getElementById("support").textContent = c.support;
+  document.getElementById("core").innerHTML = `<span class="badge">${c.coreBadge}</span><h2>${c.coreTitle}</h2><p>${c.coreBody}</p>`;
   document.getElementById("points").innerHTML =
     c.points.map(p => `<div class="point"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
   const id = YOUTUBE_ID[lang];
