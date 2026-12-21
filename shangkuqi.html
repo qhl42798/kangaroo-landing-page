@@ -123,9 +123,11 @@ input[type=email]{padding:12px;font-size:16px}
 </div>
 <footer>© Joe Apps · Kangaroo Family Calendar<br><a href="https://calendar.joeapps.au/privacy.html">Privacy policy 隐私政策</a> · <a href="https://calendar.joeapps.au/support.html">Support 支持</a></footer>
 </main><script>
-// Code pools not generated yet: full KPSC-style claim flow, locked.
-// Flip CLAIM_OPEN to true (and seed the shangkuqi ios/android pools) to open.
-const CLAIM_OPEN=false;
+// iPhone claiming opened 2026-12-21 (owner agreed): 50 iOS codes
+// seeded (registry 983-1032), cap 50, deadline 2027-02-28. Android
+// stays Coming soon until Play production + android pool seeded.
+const IOS_CLAIM_OPEN=true;
+const ANDROID_CLAIM_OPEN=false;
 const CAMPAIGN="shangkuqi";
 const TOTAL_SPOTS=50;
 // First 50 shown externally with a live counter (Joe 2026-12-20), same
@@ -140,13 +142,14 @@ const $=id=>document.getElementById(id);
 function render(){
  const spots=$("spotsLeft");
  if(spots)spots.innerHTML=state.ended||state.remaining<=0?"All 50 free spots claimed · 50份已领完":("First "+TOTAL_SPOTS+" families · "+state.remaining+" left · Claim by 28 February 2027<br>前"+TOTAL_SPOTS+"户 · 剩"+state.remaining+"份 · 2027 年 2 月 28 日前领取");
- $("iosNote").textContent=CLAIM_OPEN?"On the App Store now — claim right away · 已上架，可立即领取":"Coming soon · 即将开放";
- $("androidNote").textContent=CLAIM_OPEN?"On Google Play now — claim right away · 已上架，可立即领取":"Coming soon · 即将开放";
+ $("iosNote").textContent=IOS_CLAIM_OPEN?"On the App Store now — claim right away · 已上架，可立即领取":"Coming soon · 即将开放";
+ $("androidNote").textContent=ANDROID_CLAIM_OPEN?"On Google Play now — claim right away · 已上架，可立即领取":"Coming soon · Opens when the Android app launches · 安卓版上线后开放";
+ const platformOpen=state.platform==="ios"?IOS_CLAIM_OPEN:ANDROID_CLAIM_OPEN;
  $("platformIos").className="platform"+(state.platform==="ios"?" selected":"");
  $("platformAndroid").className="platform"+(state.platform==="android"?" selected":"");
- $("email").disabled=!CLAIM_OPEN||state.sending||state.ended||state.remaining<=0;
- const btn=$("claimBtn");btn.disabled=!CLAIM_OPEN||state.sending||state.ended||state.remaining<=0;
- btn.textContent=state.ended||state.remaining<=0?"Offer ended · 活动已结束":!CLAIM_OPEN?"Coming soon · 即将开放":state.sending?"Claiming… 领取中…":"Claim free lifetime · 免费领取终身版";
+ $("email").disabled=state.sending||state.ended||state.remaining<=0;
+ const btn=$("claimBtn");btn.disabled=!platformOpen||state.sending||state.ended||state.remaining<=0;
+ btn.textContent=state.ended||state.remaining<=0?"Offer ended · 活动已结束":!platformOpen?(state.platform==="android"?"Android coming soon · 安卓即将推出":"Coming soon · 即将开放"):state.sending?"Claiming… 领取中…":"Claim free lifetime · 免费领取终身版";
  const msg=$("msg");
  if(state.ended||state.remaining<=0){msg.textContent=ENDED_TEXT;msg.className="msg info";}
  else if(state.errorKey){msg.textContent=ERRORS[state.errorKey]||ERRORS.unknown;msg.className="msg error";}
@@ -163,7 +166,7 @@ function render(){
 }
 document.querySelectorAll('input[name=platform]').forEach(r=>r.addEventListener("change",()=>{state.platform=r.value;render();}));
 $("claimForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!CLAIM_OPEN||state.sending||state.codeUrl)return;
+ e.preventDefault();const platformOpen=state.platform==="ios"?IOS_CLAIM_OPEN:ANDROID_CLAIM_OPEN;if(!platformOpen||state.sending||state.codeUrl||state.ended||state.remaining<=0)return;
  const email=$("email").value.trim();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){state.errorKey="invalid_email";render();$("email").focus();return;}
  state.sending=true;state.errorKey=null;render();
