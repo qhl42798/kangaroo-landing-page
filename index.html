@@ -16,6 +16,7 @@
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 26px}.brand{display:flex;align-items:center;gap:24px;text-align:left;min-width:0}.brand-text{min-width:0}.icon{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 28px rgba(23,53,43,.18);flex:0 0 auto}
   h1{font-size:34px;margin:0;letter-spacing:.2px;line-height:1.15}
   .tag{font-size:15.5px;line-height:1.45;margin:7px 0 0;color:#5f7a6e;white-space:nowrap}
+  .video-title{font-size:17px;font-weight:700;margin:0 0 12px;text-align:left}
   .video{position:relative;aspect-ratio:16/9;background:#123128;border-radius:18px;overflow:hidden;box-shadow:0 14px 36px rgba(23,53,43,.20)}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .soon{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;color:#eafff5;padding:20px}
@@ -57,6 +58,7 @@
 <body>
 <main>
   <div class="topbar"><div class="brand"><img class="icon" src="icon-256.jpg" alt="Kangaroo Family Calendar icon"><div class="brand-text"><h1 id="title"></h1><p class="tag" id="tag"></p></div></div><div class="langbar"><div class="lang" role="group" aria-label="Language / 语言"><button id="lang-zh" type="button" onclick="setLang('zh')" aria-pressed="false">中文</button><button id="lang-en" type="button" onclick="setLang('en')" aria-pressed="false">English</button></div></div></div>
+  <h2 class="video-title" id="video-title"></h2>
   <div class="video" id="video"></div>
   <section class="points" id="points"></section>
   <section class="core" id="core"></section>
@@ -83,6 +85,7 @@ const COPY = {
   zh: {
     title: "袋鼠历",
     tag: "时间井然，生活从容",
+    videoTitle: "当前 1.7 版 · 介绍视频",
     soon: "宣传视频即将上线",
     points: [
       ["孩子安排，快速录入", "学期课表、学校活动、课后班、钢琴、游泳……发给 Muse，一句话写进全家日历。"],
@@ -106,6 +109,7 @@ const COPY = {
   en: {
     title: "Kangaroo Family Calendar",
     tag: "Time in order, life in ease",
+    videoTitle: "Current version 1.7 · Intro video",
     soon: "Video coming soon",
     points: [
       ["Children's arrangements, fast entry", "Term timetables, school activities, after-school classes, piano, swimming… send to Muse, added to the family calendar in one sentence."],
@@ -146,6 +150,7 @@ function setLang(next) {
   document.title = c.title + " — Kangaroo Family Calendar";
   document.getElementById("title").textContent = c.title;
   document.getElementById("tag").textContent = c.tag;
+  document.getElementById("video-title").textContent = c.videoTitle;
   document.getElementById("trial").textContent = c.trial;
   document.getElementById("download").textContent = c.download;
   document.getElementById("download-play").textContent = c.downloadPlay;
@@ -159,7 +164,7 @@ function setLang(next) {
     c.points.map(p => `<div class="point"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
   const id = YOUTUBE_ID[lang];
   document.getElementById("video").innerHTML = id
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Kangaroo Family Calendar" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${c.videoTitle}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
     : `<div class="soon"><div class="play">▶</div><div>${c.soon}</div></div>`;
 }
 setLang(lang);
