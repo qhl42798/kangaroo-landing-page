@@ -61,6 +61,7 @@
     <h2 id="partners-title"></h2>
     <div class="partner-wall">
       <a class="partner" href="https://thelovehearteducation.com.au/" target="_blank" rel="noopener" aria-label="The Love Heart Education official website" title="The Love Heart Education"><span class="partner-logo"><img src="love-heart-logo.png" alt="The Love Heart"></span><span class="partner-url">thelovehearteducation.com.au</span><span class="partner-hint" id="love-heart-hint"></span></a>
+      <a class="partner" href="https://www.google.com/search?q=T%26D+Auto+Care+Padstow" target="_blank" rel="noopener" aria-label="T&amp;D Auto Care on Google" title="T&amp;D Auto Care"><span class="partner-logo"><img src="td-auto-care-logo.png" alt="T&amp;D Tyre &amp; Mechanic"></span><span class="partner-url" id="td-url"></span><span class="partner-hint" id="td-hint"></span></a>
     </div>
   </section>
   <p class="trial" id="trial"></p>
@@ -96,6 +97,8 @@ const COPY = {
     privacy: "隐私政策",
     partners: "信任合作伙伴",
     partnerHint: "点击查看官网 ↗",
+    tdUrl: "Google 商家主页",
+    tdHint: "点击查看商家主页 ↗",
     support: "支持"
   },
   en: {
@@ -117,6 +120,8 @@ const COPY = {
     privacy: "Privacy policy",
     partners: "Trusted local partners",
     partnerHint: "Visit website ↗",
+    tdUrl: "Google business profile",
+    tdHint: "View on Google ↗",
     support: "Support"
   }
 };
@@ -147,6 +152,8 @@ function setLang(next) {
   document.getElementById("privacy").textContent = c.privacy;
   document.getElementById("partners-title").textContent = c.partners;
   document.getElementById("love-heart-hint").textContent = c.partnerHint;
+  document.getElementById("td-url").textContent = c.tdUrl;
+  document.getElementById("td-hint").textContent = c.tdHint;
   document.getElementById("support").textContent = c.support;
   document.getElementById("points").innerHTML =
     c.points.map(p => `<div class="point"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
