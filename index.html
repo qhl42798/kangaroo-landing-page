@@ -35,8 +35,10 @@
   .partners{margin:4px 0 26px;padding-top:24px;border-top:1px solid rgba(23,53,43,.12)}
   .partners h2{font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7d968b;margin:0 0 18px}
   .partner-wall{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
-  .partner{background:#fff;border-radius:18px;padding:16px 30px;box-shadow:0 4px 16px rgba(23,53,43,.07);display:flex;align-items:center;justify-content:center;min-height:118px;text-decoration:none}
+  .partner{background:#fff;border-radius:18px;padding:16px 30px 12px;box-shadow:0 4px 16px rgba(23,53,43,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:118px;text-decoration:none;cursor:pointer}
+  .partner:hover{box-shadow:0 6px 20px rgba(23,53,43,.13)}
   .partner img{height:86px;width:auto;display:block}
+  .partner-hint{font-size:13px;font-weight:600;color:#5b7a6c;line-height:1.2}
   footer{margin-top:34px;font-size:13px;color:#6b857b}
   @media(max-width:560px){h1{font-size:27px}.points{grid-template-columns:1fr}.point{text-align:center}}
 </style>
@@ -52,7 +54,7 @@
   <section class="partners">
     <h2 id="partners-title"></h2>
     <div class="partner-wall">
-      <a class="partner" href="https://thelovehearteducation.com.au/" target="_blank" rel="noopener" aria-label="The Love Heart Education official website" title="The Love Heart Education"><img src="love-heart-logo.png" alt="The Love Heart"></a>
+      <a class="partner" href="https://thelovehearteducation.com.au/" target="_blank" rel="noopener" aria-label="The Love Heart Education official website" title="The Love Heart Education"><img src="love-heart-logo.png" alt="The Love Heart"><span class="partner-hint" id="love-heart-hint"></span></a>
     </div>
   </section>
   <p class="trial" id="trial"></p>
@@ -86,6 +88,7 @@ const COPY = {
     android: "安卓版内测中，正式发布后即可在 Google Play 下载",
     privacy: "隐私政策",
     partners: "信任合作伙伴",
+    partnerHint: "点击查看官网 ↗",
     support: "支持"
   },
   en: {
@@ -105,6 +108,7 @@ const COPY = {
     android: "Android is in closed testing — coming to Google Play at launch",
     privacy: "Privacy policy",
     partners: "Trusted local partners",
+    partnerHint: "Visit website ↗",
     support: "Support"
   }
 };
@@ -133,6 +137,7 @@ function setLang(next) {
   document.getElementById("android").textContent = c.android;
   document.getElementById("privacy").textContent = c.privacy;
   document.getElementById("partners-title").textContent = c.partners;
+  document.getElementById("love-heart-hint").textContent = c.partnerHint;
   document.getElementById("support").textContent = c.support;
   document.getElementById("points").innerHTML =
     c.points.map(p => `<div class="point"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
