@@ -99,7 +99,7 @@ input[type=email]{padding:12px;font-size:16px}
 <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="claim" type="submit" id="claimBtn"></button>
 <div class="msg" id="msg" role="alert"></div>
-<p class="fineprint">One claim per household (by email); one lifetime covers the whole family. Claim by 28 February 2027.</p>
+<p class="fineprint">One claim per household (by email); one lifetime covers the whole family. Claim by 28 February 2027. Android is in closed testing — Android claiming opens after the New Year launch, and Android families will be emailed then.</p>
 </form></section>
 <section class="card success" id="successCard">
 <p class="okhead">You're in!</p><p class="oksub">Here is your lifetime redemption link. Save it first, then follow the steps below:</p>
@@ -111,7 +111,7 @@ input[type=email]{padding:12px;font-size:16px}
 </section>
 <div class="intro-after">
 <nav class="toplinks"><a class="videolink" href="https://youtu.be/hCZjXvXAwIA" target="_blank" rel="noopener">▶ Watch the intro video</a></nav>
-<p class="tag">A gift for Intensive Swimming families: choose iPhone or Android, register with your email, and redeem your free lifetime in the matching store.</p>
+<p class="tag">A gift for Intensive Swimming families: iPhone / iPad families can claim the free lifetime now. The Android app is in closed testing and launches after the New Year — Android families will be emailed then to claim.</p>
 <section class="card"><h2>Time in order, life in ease</h2><ul class="points">
 <li><strong>Children's arrangements, fast entry</strong> — Term timetables, school activities, after-school classes, piano, swimming… send to Muse, added to the family calendar in one sentence.</li>
 <li><strong>Schedule changes, smart help</strong> — Timetable needs changing? Make-up class to arrange? Tell Muse to check clashes, recommend a suitable time, done in one go.</li>
@@ -122,22 +122,27 @@ input[type=email]{padding:12px;font-size:16px}
 </div>
 <footer>© Joe Apps · Kangaroo Family Calendar<br><a href="https://calendar.joeapps.au/privacy.html">Privacy policy</a> · <a href="https://calendar.joeapps.au/support.html">Support</a></footer>
 </main><script>
-// Code pools not generated yet: full KPSC-style claim flow, locked.
-// Flip CLAIM_OPEN to true (and seed the intensive-swimming ios/android pools) to open.
-const CLAIM_OPEN=false;
+// iPhone claiming opened 2026-12-22 (Joe authorized): 100 iOS codes
+// (registry seq 1081-1180) seeded, cap 100, deadline 2027-02-28.
+// Android is in closed testing; claiming opens after the New Year
+// launch — then seed android pool + backend android_enabled +
+// ANDROID_CLAIM_OPEN together, and email Android families.
+const IOS_CLAIM_OPEN=true;
+const ANDROID_CLAIM_OPEN=false;
 const CAMPAIGN="intensive-swimming";
 const CLAIM_ENDPOINT="https://lhqmgwvjivrpenppscah.supabase.co/functions/v1/claim-code";
-const ERRORS={already_claimed:"This email has already claimed — one per household. If you never got your link or have lost it, contact us with this email address.",sold_out:"Sorry, all free lifetime spots have been claimed.",invalid_email:"That email doesn't look right — please check it and try again.",android_coming_soon:"Android is coming soon.",closed:"This offer has closed (claim by 28 February 2027).",rate_limited:"Too many attempts — please wait a little and try again.",network:"Network problem — please check your connection and try again.",unknown:"Claim failed — please try again shortly. If it keeps failing, contact us."};
+const ERRORS={already_claimed:"This email has already claimed — one per household. If you never got your link or have lost it, contact us with this email address.",sold_out:"Sorry, all free lifetime spots have been claimed.",invalid_email:"That email doesn't look right — please check it and try again.",android_coming_soon:"Android is in closed testing and launches after the New Year. Android families will be emailed then to claim.",closed:"This offer has closed (claim by 28 February 2027).",rate_limited:"Too many attempts — please wait a little and try again.",network:"Network problem — please check your connection and try again.",unknown:"Claim failed — please try again shortly. If it keeps failing, contact us."};
 let state={sending:false,errorKey:null,codeUrl:null,copied:false,platform:"ios"};
 const $=id=>document.getElementById(id);
 function render(){
- $("iosNote").textContent=CLAIM_OPEN?"On the App Store now — claim right away":"Coming soon";
- $("androidNote").textContent=CLAIM_OPEN?"On Google Play now — claim right away":"Coming soon";
+ $("iosNote").textContent=IOS_CLAIM_OPEN?"On the App Store now — claim right away":"Coming soon";
+ $("androidNote").textContent=ANDROID_CLAIM_OPEN?"On Google Play now — claim right away":"In closed testing · Opens after the New Year";
  $("platformIos").className="platform"+(state.platform==="ios"?" selected":"");
  $("platformAndroid").className="platform"+(state.platform==="android"?" selected":"");
- $("email").disabled=!CLAIM_OPEN||state.sending;
- const btn=$("claimBtn");btn.disabled=!CLAIM_OPEN||state.sending;
- btn.textContent=!CLAIM_OPEN?"Coming soon":state.sending?"Claiming…":"Claim free lifetime";
+ const platformOpen=state.platform==="ios"?IOS_CLAIM_OPEN:ANDROID_CLAIM_OPEN;
+ $("email").disabled=state.sending;
+ const btn=$("claimBtn");btn.disabled=!platformOpen||state.sending;
+ btn.textContent=!platformOpen?(state.platform==="android"?"Android coming soon":"Coming soon"):state.sending?"Claiming…":"Claim free lifetime";
  const msg=$("msg");
  if(state.errorKey){msg.textContent=ERRORS[state.errorKey]||ERRORS.unknown;msg.className="msg error";}
  else{msg.textContent="";msg.className="msg";}
@@ -153,7 +158,7 @@ function render(){
 }
 document.querySelectorAll('input[name=platform]').forEach(r=>r.addEventListener("change",()=>{state.platform=r.value;render();}));
 $("claimForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!CLAIM_OPEN||state.sending||state.codeUrl)return;
+ e.preventDefault();const platformOpen=state.platform==="ios"?IOS_CLAIM_OPEN:ANDROID_CLAIM_OPEN;if(!platformOpen||state.sending||state.codeUrl)return;
  const email=$("email").value.trim();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){state.errorKey="invalid_email";render();$("email").focus();return;}
  state.sending=true;state.errorKey=null;render();
