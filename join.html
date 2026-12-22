@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the circle — Kangaroo Family Calendar · 加入圈子 — 袋鼠历</title>
+<meta name="description" content="You have been invited to join a circle in Kangaroo Family Calendar. Open the app to join. 你收到一个加入袋鼠历圈子的邀请，打开 App 即可加入。">
+<meta property="og:title" content="Join the circle — Kangaroo Family Calendar">
+<meta property="og:description" content="You have been invited to join a circle. Open Kangaroo Family Calendar to join.">
+<meta property="og:url" content="https://calendar.joeapps.au/join.html">
+<meta property="og:image" content="https://calendar.joeapps.au/icon-256.jpg">
+<style>
+  :root{--mint:#dff3ec;--ink:#17352b;--accent:#f28c28;--card:#ffffff;--muted:#46665a;--line:#cfe5da}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,var(--mint),#f7fbf9 55%);color:var(--ink);min-height:100vh}
+  main{max-width:560px;margin:0 auto;padding:36px 20px 52px;text-align:center}
+  .langrow{display:flex;justify-content:flex-end;margin-bottom:22px}
+  .lang{display:inline-flex;background:rgba(255,255,255,.82);border:1px solid rgba(23,53,43,.14);border-radius:999px;padding:4px;box-shadow:0 4px 16px rgba(23,53,43,.07)}
+  .lang button{border:0;background:transparent;color:#33584a;font-size:14px;font-weight:600;cursor:pointer;padding:7px 12px;border-radius:999px}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .icon{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 28px rgba(23,53,43,.18)}
+  .appname{margin:14px 0 0;font-size:22px;font-weight:800;line-height:1.25}
+  .slogan{margin:4px 0 0;font-size:15px;font-weight:600;color:#2b6b55}
+  h1{font-size:30px;line-height:1.3;margin:26px 0 10px;letter-spacing:.2px}
+  .tag{font-size:16px;line-height:1.6;margin:0 auto 8px;max-width:440px;color:#33584a}
+  .status{font-size:14px;line-height:1.55;color:var(--muted);margin:0 auto 20px;max-width:440px;min-height:22px}
+  .card{background:var(--card);border-radius:18px;padding:24px 20px;box-shadow:0 6px 22px rgba(23,53,43,.09)}
+  .btn{display:block;width:100%;text-align:center;text-decoration:none;font-size:18px;font-weight:700;padding:16px 14px;border-radius:14px;border:0;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .btn.open{background:var(--accent);color:#fff}
+  .btn.open:active{background:#e07d1d}
+  .btn.download{background:#000;color:#fff;margin-top:12px}
+  .btn.copy{background:#fff;color:var(--ink);border:2px solid var(--line);font-size:16px;padding:13px 14px;margin-top:12px}
+  .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .codelabel{font-size:13px;font-weight:600;color:var(--muted);margin:20px 0 8px}
+  .code{display:block;word-break:break-all;background:#e7f6ee;border:2px dashed #8fc7ab;border-radius:12px;padding:13px 16px;font-size:19px;letter-spacing:1px;color:#14532d;text-align:center;font-weight:700}
+  .steps{margin:22px 0 0;padding-left:22px;font-size:15px;line-height:1.65;color:#33584a;text-align:left}
+  .steps li{margin-bottom:8px}
+  .wechat{display:none;background:#fff6ec;border:1px solid #f3d3ae;color:#8a5410;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin:0 0 16px;text-align:left}
+  .wechat.show{display:block}
+  footer{margin-top:30px;font-size:13px;color:#6b857b;line-height:1.7}
+  footer a{color:#2b6b55}
+  @media(max-width:560px){
+    main{padding:22px 16px 44px}
+    .langrow{margin-bottom:16px}
+    .icon{width:80px;height:80px;border-radius:19px}
+    .appname{font-size:20px}
+    h1{font-size:26px;margin-top:20px}
+    .card{padding:20px 16px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="langrow"><div class="lang" role="group" aria-label="Language / 语言"><button id="lang-zh" type="button" onclick="setLang('zh')" aria-pressed="false">中文</button><button id="lang-en" type="button" onclick="setLang('en')" aria-pressed="false">English</button></div></div>
+
+  <img class="icon" src="icon-256.jpg" alt="Kangaroo Family Calendar icon">
+  <p class="appname" id="appname"></p>
+  <p class="slogan" id="slogan"></p>
+
+  <h1 id="title"></h1>
+  <p class="tag" id="tag"></p>
+  <p class="status" id="status" role="status"></p>
+
+  <section class="card">
+    <p class="wechat" id="wechat"></p>
+    <a class="btn open" id="openBtn" href="#"></a>
+    <a class="btn download" id="downloadBtn" href="https://apps.apple.com/au/app/id6837672170"></a>
+    <div id="codeBlock">
+      <p class="codelabel" id="codeLabel"></p>
+      <span class="code" id="codeText"></span>
+      <button class="btn copy" type="button" id="copyBtn"></button>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <footer>© Joe Apps · Kangaroo Family Calendar<br>
+  <a id="privacy" href="https://calendar.joeapps.au/privacy.html"></a> ·
+  <a id="support" href="https://calendar.joeapps.au/support.html"></a></footer>
+</main>
+<script>
+var COPY = {
+  zh: {
+    appname: "袋鼠历",
+    slogan: "时间井然，生活从容",
+    title: "加入圈子",
+    tag: "你收到一个邀请，打开袋鼠历即可加入这个圈子。",
+    opening: "正在为你打开袋鼠历…如果没有自动打开，请点下方按钮。",
+    open: "打开袋鼠历",
+    download: "还没安装？在 App Store 下载",
+    codeLabel: "你的邀请码",
+    copy: "复制邀请码",
+    copied: "已复制 ✓",
+    copyFail: "复制失败，请长按上方邀请码手动复制",
+    noCode: "这个链接里没有邀请码，请向邀请你的人确认链接是否完整。",
+    wechat: "微信内可能无法直接打开 App：请点右上角「···」，选择「在浏览器打开」，或复制下方邀请码后在 App 内输入。",
+    steps: [
+      "已安装袋鼠历：点上方「打开袋鼠历」，在 App 内确认加入。",
+      "还没安装：先点黑色按钮下载并注册，然后回到本页点「打开袋鼠历」，或在 App 内输入上方邀请码。"
+    ],
+    stepsNoCode: [
+      "已安装袋鼠历：请向邀请你的人索取完整的邀请链接，再点开加入。",
+      "还没安装：先点黑色按钮下载并注册，然后点开邀请你的人发来的完整链接加入。"
+    ],
+    privacy: "隐私政策",
+    support: "支持"
+  },
+  en: {
+    appname: "Kangaroo Family Calendar",
+    slogan: "Time in order, life in ease",
+    title: "Join the circle",
+    tag: "You have been invited to join a circle. Open Kangaroo Family Calendar to join.",
+    opening: "Opening Kangaroo Family Calendar… if it doesn't open automatically, tap the button below.",
+    open: "Open Kangaroo Calendar",
+    download: "Not installed yet? Download on the App Store",
+    codeLabel: "Your invite code",
+    copy: "Copy invite code",
+    copied: "Copied ✓",
+    copyFail: "Copy failed — please long-press the code above to copy it manually",
+    noCode: "This link has no invite code. Please check with the person who invited you that the link is complete.",
+    wechat: "WeChat may block opening the app: tap “···” at the top right and choose “Open in browser”, or copy the invite code below and enter it in the app.",
+    steps: [
+      "Already have the app? Tap “Open Kangaroo Calendar” above and confirm in the app.",
+      "Not installed yet? Download it with the black button and register, then come back to this page and tap “Open Kangaroo Calendar”, or enter the invite code above in the app."
+    ],
+    stepsNoCode: [
+      "Already have the app? Ask the person who invited you for the complete invite link, then open it to join.",
+      "Not installed yet? Download it with the black button and register, then open the complete invite link from the person who invited you."
+    ],
+    privacy: "Privacy policy",
+    support: "Support"
+  }
+};
+
+// Invite code from ?code=KJ-xxxx — passed through exactly as received.
+var params = new URLSearchParams(location.search);
+var rawCode = (params.get("code") || "").trim();
+var code = /^[A-Za-z0-9][A-Za-z0-9-]{2,31}$/.test(rawCode) ? rawCode : "";
+var deepLink = code ? "kangaroo://join?code=" + encodeURIComponent(code) : "";
+
+var langParam = params.get("lang");
+var storedLang = null;
+try { storedLang = localStorage.getItem("kangaroo-lang"); } catch (e) {}
+var lang = (langParam === "en" || langParam === "zh") ? langParam
+  : (storedLang === "en" || storedLang === "zh") ? storedLang
+  : ((navigator.language || "en").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+
+var copyTimer = null;
+function setLang(next) {
+  lang = next;
+  try { localStorage.setItem("kangaroo-lang", lang); } catch (e) {}
+  document.getElementById("lang-zh").setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+  document.getElementById("lang-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+  var c = COPY[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+  document.title = c.title + " — " + c.appname;
+  document.getElementById("appname").textContent = c.appname;
+  document.getElementById("slogan").textContent = c.slogan;
+  document.getElementById("title").textContent = c.title;
+  document.getElementById("tag").textContent = code ? c.tag : c.noCode;
+  document.getElementById("status").textContent = code ? c.opening : "";
+  document.getElementById("openBtn").textContent = c.open;
+  document.getElementById("downloadBtn").textContent = c.download;
+  document.getElementById("codeLabel").textContent = c.codeLabel;
+  document.getElementById("copyBtn").textContent = c.copy;
+  document.getElementById("wechat").textContent = c.wechat;
+  document.getElementById("privacy").textContent = c.privacy;
+  document.getElementById("support").textContent = c.support;
+  document.getElementById("steps").innerHTML =
+    (code ? c.steps : c.stepsNoCode).map(function (s) { return "<li>" + s + "</li>"; }).join("");
+}
+
+// Wire up code-dependent parts.
+var openBtn = document.getElementById("openBtn");
+if (code) {
+  openBtn.href = deepLink;
+  document.getElementById("codeText").textContent = code;
+} else {
+  openBtn.setAttribute("aria-disabled", "true");
+  document.getElementById("codeBlock").style.display = "none";
+}
+if (/MicroMessenger/i.test(navigator.userAgent)) {
+  document.getElementById("wechat").className = "wechat show";
+}
+
+document.getElementById("copyBtn").addEventListener("click", function () {
+  var btn = this;
+  function done(ok) {
+    btn.textContent = ok ? COPY[lang].copied : COPY[lang].copyFail;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () { btn.textContent = COPY[lang].copy; }, 2200);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(function () { done(true); }, function () { fallback(); });
+  } else {
+    fallback();
+  }
+  function fallback() {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = code;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      done(ok);
+    } catch (e) { done(false); }
+  }
+});
+
+setLang(lang);
+
+// Auto-try opening the app on phones/tablets. Desktop browsers stay on the
+// page (the buttons and code still work); no forced App Store redirect.
+if (code && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+  setTimeout(function () { location.href = deepLink; }, 600);
+}
+</script>
+<script>
+// Lightweight page-view stats (own Supabase; no cookie, no IP stored, invite code not sent).
+(function(){try{
+var ref="";try{ref=document.referrer?new URL(document.referrer).host:""}catch(e){}
+var src=(new URLSearchParams(location.search).get("src")||"").toLowerCase();if(!/^[a-z0-9-]{1,40}$/.test(src))src="";
+fetch("https://lhqmgwvjivrpenppscah.supabase.co/rest/v1/page_views",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable__3D5cpc22vNh4zMtGT075A_2G-zgBl8",Authorization:"Bearer sb_publishable__3D5cpc22vNh4zMtGT075A_2G-zgBl8","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({path:location.pathname,source:src||null,referrer_host:ref||null,device_type:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"mobile":"desktop",lang:(navigator.language||"").slice(0,20)||null})}).catch(function(){});
+}catch(e){}})();
+</script>
+</body>
+</html>
