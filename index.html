@@ -13,11 +13,10 @@
   :root{--mint:#dff3ec;--ink:#17352b;--accent:#f28c28;--card:#ffffff}
   *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,var(--mint),#f7fbf9 55%);color:var(--ink)}
   main{max-width:760px;margin:0 auto;padding:40px 20px 56px;text-align:center}
-  .topbar{display:flex;flex-direction:column;gap:12px;margin:0 0 26px}.brand{display:flex;align-items:center;gap:24px;text-align:left;min-width:0}.brand-text{min-width:0}.icon{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 28px rgba(23,53,43,.18);flex:0 0 auto}
+  .topbar{display:flex;flex-direction:column;gap:18px;margin:0 0 30px}.brand{display:flex;align-items:center;gap:24px;text-align:left;min-width:0}.brand-text{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:9px}.icon{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 28px rgba(23,53,43,.18);flex:0 0 auto}
   h1{font-size:44px;margin:0;letter-spacing:.2px;line-height:1.15;white-space:nowrap}
   html[lang="zh-Hans"] h1{font-size:52px}
-  .tagrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-left:136px}
-  .tag{font-size:20px;font-weight:600;line-height:1.45;margin:0;color:#46665a;white-space:nowrap}
+  .tag{font-size:21px;font-weight:600;line-height:1.45;margin:0;color:#46665a;white-space:nowrap}
   html[lang="zh-Hans"] .tag{font-size:22px;letter-spacing:1px}
   .video-title{font-size:17px;font-weight:700;margin:0 0 12px;text-align:left}
   .video{position:relative;aspect-ratio:16/9;background:#123128;border-radius:18px;overflow:hidden;box-shadow:0 14px 36px rgba(23,53,43,.20)}
@@ -32,7 +31,7 @@
   .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .btn{display:inline-block;background:#000;color:#fff;text-decoration:none;font-size:18px;font-weight:600;padding:15px 30px;border-radius:14px;flex:1 1 240px;max-width:320px}
   .android{margin:14px 0 0;font-size:15px;color:#46665a}
-  .langbar{flex:0 0 auto}
+  .langbar{display:flex;justify-content:flex-end}
   .lang{display:inline-flex;background:rgba(255,255,255,.82);border:1px solid rgba(23,53,43,.14);border-radius:999px;padding:4px;box-shadow:0 4px 16px rgba(23,53,43,.07)}
   .lang button{border:0;background:transparent;color:#33584a;font-size:15px;font-weight:600;cursor:pointer;padding:8px 16px;border-radius:999px}
   .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -65,12 +64,12 @@
   @media(max-width:560px){main{padding-left:14px;padding-right:14px}.partner-wall{gap:12px}.partner{flex-basis:calc(50% - 6px);width:calc(50% - 6px);padding:14px 10px 12px;container-type:inline-size}.partner-logo{height:84px}.partner img{max-height:76px}.partner-url{font-size:min(13px,7.2cqw)}.partner-sk .partner-logo{height:96px}}
   @media(prefers-reduced-motion:reduce){.partner,.partner-hint{transition:none}.partner:hover,.partner:active{transform:none}}
   footer{margin-top:34px;font-size:13px;color:#6b857b}
-  @media(max-width:560px){.topbar{gap:12px}.brand{gap:9px}.icon{width:56px;height:56px;border-radius:13px}h1{font-size:min(25px,calc((100vw - 93px)*.080))}html[lang="zh-Hans"] h1{font-size:38px}.tagrow{padding-left:0;gap:10px}.tag{font-size:min(18px,4.6vw)}html[lang="zh-Hans"] .tag{font-size:20px;letter-spacing:.5px}.lang button{font-size:13px;padding:6px 10px}.points{grid-template-columns:1fr}.point{text-align:center}}
+  @media(max-width:560px){main{padding-top:26px}.topbar{gap:16px;margin-bottom:26px}.brand{gap:10px}.brand-text{gap:7px}.icon{width:60px;height:60px;border-radius:14px}html[lang="zh-Hans"] .icon{width:72px;height:72px;border-radius:17px}h1{font-size:min(23.5px,calc((100vw - 98px)*.0805));letter-spacing:-.4px}html[lang="zh-Hans"] h1{font-size:40px;letter-spacing:0}.tag{font-size:min(19px,4.9vw)}html[lang="zh-Hans"] .tag{font-size:21px;letter-spacing:.5px}.lang button{font-size:13px;padding:6px 12px}.points{grid-template-columns:1fr}.point{text-align:center}}
 </style>
 </head>
 <body>
 <main>
-  <div class="topbar"><div class="brand"><img class="icon" src="icon-256.jpg" alt="Kangaroo Family Calendar icon"><div class="brand-text"><h1 id="title"></h1></div></div><div class="tagrow"><p class="tag" id="tag"></p><div class="langbar"><div class="lang" role="group" aria-label="Language / 语言"><button id="lang-zh" type="button" onclick="setLang('zh')" aria-pressed="false">中文</button><button id="lang-en" type="button" onclick="setLang('en')" aria-pressed="false">English</button></div></div></div></div>
+  <div class="topbar"><div class="langbar"><div class="lang" role="group" aria-label="Language / 语言"><button id="lang-zh" type="button" onclick="setLang('zh')" aria-pressed="false">中文</button><button id="lang-en" type="button" onclick="setLang('en')" aria-pressed="false">English</button></div></div><div class="brand"><img class="icon" src="icon-256.jpg" alt="Kangaroo Family Calendar icon"><div class="brand-text"><h1 id="title"></h1><p class="tag" id="tag"></p></div></div></div>
   <h2 class="video-title" id="video-title">Current version 1.7 · Intro video</h2>
   <div class="video" id="video"></div>
   <section class="points" id="points"></section>
