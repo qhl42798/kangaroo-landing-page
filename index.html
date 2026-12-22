@@ -42,6 +42,9 @@
   .partner:focus-visible{outline:3px solid rgba(242,140,40,.48);outline-offset:3px}
   .partner-logo{width:100%;height:100px;display:flex;align-items:center;justify-content:center;padding:0 0 10px;margin-bottom:11px;border-bottom:1px solid rgba(23,53,43,.07);box-sizing:border-box}
   .partner img{max-height:92px;width:auto;max-width:94%;object-fit:contain;display:block}
+  .partner-textlogo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}
+  .partner-textlogo b{font-size:min(36px,17cqw);font-weight:800;letter-spacing:4px;line-height:1.15;color:#17352b;white-space:nowrap}
+  .partner-textlogo span{font-size:min(13.5px,6.4cqw);font-weight:600;letter-spacing:.4px;line-height:1.3;color:#5f7a6e;white-space:nowrap}
   .partner-url{font-size:min(14px,7.2cqw);letter-spacing:0;color:#2f4f43;font-weight:600;line-height:1.35;white-space:nowrap;text-align:center;margin-bottom:9px;max-width:100%}
   .partner-hint{display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#2f5b4a;line-height:1.3;text-align:center;background:#eef7f2;border:1px solid rgba(23,53,43,.08);border-radius:999px;padding:6px 12px;transition:background .22s ease,border-color .22s ease}
   .partner:hover .partner-hint{background:#e3f1e9;border-color:rgba(23,53,43,.13)}
@@ -62,6 +65,7 @@
     <div class="partner-wall">
       <a class="partner" href="https://thelovehearteducation.com.au/" target="_blank" rel="noopener" aria-label="The Love Heart Education official website" title="The Love Heart Education"><span class="partner-logo"><img src="love-heart-logo.png" alt="The Love Heart"></span><span class="partner-url">thelovehearteducation.com.au</span><span class="partner-hint" id="love-heart-hint"></span></a>
       <a class="partner" href="https://www.google.com/search?q=T%26D+Auto+Care+Padstow" target="_blank" rel="noopener" aria-label="T&amp;D Auto Care on Google" title="T&amp;D Auto Care"><span class="partner-logo"><img src="td-auto-care-logo.png" alt="T&amp;D Tyre &amp; Mechanic"></span><span class="partner-url" id="td-url"></span><span class="partner-hint" id="td-hint"></span></a>
+      <a class="partner" href="https://www.google.com/search?q=%E5%B0%9A%E9%85%B7%E5%A5%87+Hair+Salon+Carlingford" target="_blank" rel="noopener" aria-label="尚酷奇 Hair Salon Carlingford on Google" title="尚酷奇 Hair Salon"><span class="partner-logo"><span class="partner-textlogo"><b>尚酷奇</b><span>Hair Salon · Carlingford</span></span></span><span class="partner-url" id="sk-url"></span><span class="partner-hint" id="sk-hint"></span></a>
     </div>
   </section>
   <p class="trial" id="trial"></p>
@@ -99,6 +103,8 @@ const COPY = {
     partnerHint: "点击查看官网 ↗",
     tdUrl: "Google 商家主页",
     tdHint: "点击查看商家主页 ↗",
+    skUrl: "Google 商家主页",
+    skHint: "点击查看商家主页 ↗",
     support: "支持"
   },
   en: {
@@ -122,6 +128,8 @@ const COPY = {
     partnerHint: "Visit website ↗",
     tdUrl: "Google business profile",
     tdHint: "View on Google ↗",
+    skUrl: "Google business profile",
+    skHint: "View on Google ↗",
     support: "Support"
   }
 };
@@ -154,6 +162,8 @@ function setLang(next) {
   document.getElementById("love-heart-hint").textContent = c.partnerHint;
   document.getElementById("td-url").textContent = c.tdUrl;
   document.getElementById("td-hint").textContent = c.tdHint;
+  document.getElementById("sk-url").textContent = c.skUrl;
+  document.getElementById("sk-hint").textContent = c.skHint;
   document.getElementById("support").textContent = c.support;
   document.getElementById("points").innerHTML =
     c.points.map(p => `<div class="point"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("");
