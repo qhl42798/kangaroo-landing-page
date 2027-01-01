@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>连接 AI 助理 — 袋鼠历 Kangaroo Smart Calendar</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 560px; margin: 0 auto; padding: 24px 20px 64px; color: #1c1c1e; line-height: 1.65; }
+  h1 { font-size: 22px; } h2 { font-size: 16px; margin: 22px 0 8px; }
+  .meta { color: #6e6e73; font-size: 14px; }
+  .card { border: 1px solid #e5e5ea; border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  .warn { background: #fff8e6; border-color: #f0d48a; }
+  label.choice { display: block; border: 1px solid #e5e5ea; border-radius: 12px; padding: 12px 16px; margin: 10px 0; cursor: pointer; }
+  label.choice:has(input:checked) { border-color: #007aff; background: #f0f7ff; }
+  .choice b { font-size: 16px; } .choice p { margin: 4px 0 0; color: #3a3a3c; font-size: 14px; }
+  input[type=email], input[type=password] { width: 100%; box-sizing: border-box; padding: 11px 12px; margin: 6px 0; border: 1px solid #c7c7cc; border-radius: 10px; font-size: 16px; }
+  button { width: 100%; padding: 13px; margin: 8px 0; border: 0; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .primary { background: #007aff; color: #fff; } .primary:disabled { background: #b9d9fb; }
+  .secondary { background: #f2f2f7; color: #1c1c1e; }
+  .error { color: #d70015; font-size: 14px; min-height: 20px; }
+  .lang { text-align: right; } .lang button { width: auto; padding: 4px 10px; font-size: 14px; background: none; color: #007aff; }
+  a { color: #007aff; }
+</style>
+</head>
+<body>
+<div class="lang"><button id="langToggle" type="button">English</button></div>
+<h1 id="title"></h1>
+<p class="meta" id="subtitle"></p>
+<div class="card warn" id="clientCard" hidden></div>
+<div class="error" id="error"></div>
+
+<section id="loginSection" hidden>
+  <h2 id="loginTitle"></h2>
+  <input type="email" id="email" autocomplete="email">
+  <input type="password" id="password" autocomplete="current-password">
+  <button class="primary" id="loginBtn" type="button"></button>
+  <button class="secondary" id="googleBtn" type="button"></button>
+  <button class="secondary" id="appleBtn" type="button"></button>
+</section>
+
+<section id="consentSection" hidden>
+  <p id="signedInAs" class="meta"></p>
+  <h2 id="scopeTitle"></h2>
+  <label class="choice">
+    <input type="radio" name="scope" value="write" checked>
+    <b id="writeTitle"></b><p id="writeBody"></p>
+  </label>
+  <label class="choice">
+    <input type="radio" name="scope" value="read">
+    <b id="readTitle"></b><p id="readBody"></p>
+  </label>
+  <p class="meta" id="scopeNote"></p>
+  <div id="consentText"></div>
+  <label class="choice">
+    <input type="checkbox" id="consent1">
+    <b id="consent1Label"></b>
+  </label>
+  <div id="othersSection" hidden>
+    <h2 id="othersTitle"></h2>
+    <p id="othersBody"></p>
+    <label class="choice">
+      <input type="radio" name="others" value="true">
+      <b id="othersAgree"></b>
+    </label>
+    <label class="choice">
+      <input type="radio" name="others" value="false">
+      <b id="othersDecline"></b>
+    </label>
+    <p class="meta" id="othersNote"></p>
+  </div>
+  <button class="primary" id="approveBtn" type="button" disabled></button>
+  <button class="secondary" id="denyBtn" type="button"></button>
+</section>
+
+<p class="meta"><a href="https://calendar.joeapps.au/privacy.html" id="privacyLink"></a></p>
+
+<script>
+"use strict";
+const SUPABASE = "https://lhqmgwvjivrpenppscah.supabase.co";
+const PUBLISHABLE = "sb_publishable__3D5cpc22vNh4zMtGT075A_2G-zgBl8";
+const MCP = SUPABASE + "/functions/v1/kangaroo-mcp";
+const q = new URLSearchParams(location.search);
+const params = {
+  client_id: q.get("client_id") || "",
+  redirect_uri: q.get("redirect_uri") || "",
+  state: q.get("state") || "",
+  code_challenge: q.get("code_challenge") || "",
+  code_challenge_method: q.get("code_challenge_method") || "",
+  resource: q.get("resource") || "",
+  scope: q.get("scope") || "",
+};
+let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+let client = null, session = null, othersAnswered = null;
+
+const T = {
+  zh: {
+    toggle: "English",
+    title: (n) => "连接 " + n + " 到袋鼠历",
+    subtitle: "袋鼠历 Kangaroo Smart Calendar · AI 助理授权",
+    clientCard: (n, host, dev, verified) =>
+      "<b>" + esc(n) + "</b>" + (dev ? "（" + esc(dev) + "）" : "") +
+      " 请求连接你的袋鼠历。授权后将返回 <b>" + esc(host) + "</b>。" +
+      "请确认这正是你正在连接的 AI 助理；名称可以被仿冒，返回地址才是去向。" +
+      (verified ? "" :
+        "<br><b>注意：这个 AI 助理的身份未经袋鼠历验证</b>，名称是它自行填写的，不代表任何官方服务；只有返回地址能表明授权将交给谁。"),
+    loginTitle: "先登录你的袋鼠历账号",
+    email: "邮箱", password: "密码", login: "登录",
+    google: "使用 Google 登录", apple: "使用 Apple 登录",
+    signedInAs: (e) => "已登录：" + e,
+    scopeTitle: "选择授权范围",
+    writeTitle: "可读写（默认）",
+    writeBody: "AI 助理可以读取你有权查看的日程，并继承你本人的权限，根据你的指令完成你有权做的普通操作：新增、修改和删除日程，整理课表、调整时间、取消安排；建立、改名、删除圈子，管理分组与成员（包括移除成员），批准或拒绝加入申请与日程修改提议。修改其他成员创建的日程仍须事先取得建立者同意，删除日程仅限建立者本人。写入同时受你本人的权限与订阅权益限制；执行前 AI 助理会在对话中向你确认，App 内不再二次确认。删账号、改密码、购买与 AI 助理授权变更不能由 AI 助理代办。",
+    readTitle: "只读",
+    readBody: "AI 助理仅可查看日程并回答问题，无法新增、修改或删除日程，也无法管理圈子、分组与成员，或批准、拒绝加入申请与修改提议；整理课表等写入需在 App 内手动完成，检测到时间冲突也无法直接写入调整结果，可能遗漏或记错。",
+    scopeNote: "只读不会缩小读取范围：读取范围与可读写相同，仅不具备写入权限。连接后可随时在 App「设置 > 连接 AI 助理」更改范围或断开连接，立即生效。",
+    requestedReadOnly: "这个 AI 助理本次只请求了只读权限，因此不能在此改为可读写；连接后可在 App 内更改。",
+    consentText: (n) =>
+      "<p>连接后，" + esc(n) + " 可以读取你在袋鼠历中有权查看的日程，包括其他成员分享给你、并设为「可见详情」的日程，以及圈子与成员名单（成员定义名与权限）；设为「不可见」的日程无法读取。附件和语音内容无法通过 AI 助理读取。</p>" +
+      "<p>授权长期有效，直至你在 App 内断开连接。断开后，" + esc(n) + " 无法读取新的日程内容；已发送至其对话中的内容不会因此被删除。断开只影响这个 AI 助理，其他 AI 助理的连接不受影响。</p>",
+    consent1: (n) => "我理解并同意连接 " + n,
+    othersTitle: "允许其他人的 AI 助理读取我分享的日程",
+    othersBody: "我分享给家人或圈子成员、并设为「可见详情」的日程，可以被对方连接的 AI 助理读取，以便家人和圈子成员查询安排、检查时间冲突时一并纳入，减少遗漏。设为「不可见」的日程详情不会因此被读取。不同意不影响加入圈子、分享日程及本人在 App 内的正常使用。",
+    othersAgree: "同意", othersDecline: "不同意",
+    othersNote: "作出选择后，可随时在 App「设置 > 隐私」中更改。",
+    approve: "同意并连接", deny: "取消",
+    privacy: "隐私政策",
+    errParams: "授权链接不完整，请回到 AI 助理处重新发起连接。",
+    errClient: "无法确认这个 AI 助理的身份，授权已停止。请回到 AI 助理处重新发起连接。",
+    errLogin: "登录失败，请检查邮箱和密码后重试。",
+    errConsent: "授权未能完成，请重试；如持续失败，请在 App 内查看连接状态。",
+    working: "处理中…",
+  },
+  en: {
+    toggle: "中文",
+    title: (n) => "Connect " + n + " to Kangaroo",
+    subtitle: "Kangaroo Smart Calendar · AI assistant authorisation",
+    clientCard: (n, host, dev, verified) =>
+      "<b>" + esc(n) + "</b>" + (dev ? " (" + esc(dev) + ")" : "") +
+      " is asking to connect to your Kangaroo calendar. " +
+      "After authorisation you will return to <b>" + esc(host) + "</b>. " +
+      "Please confirm this is the AI assistant you meant to connect; " +
+      "a name can be imitated, the return address is where you are going." +
+      (verified ? "" :
+        "<br><b>Note: this AI assistant's identity has not been verified by Kangaroo.</b> " +
+        "Its name is self-asserted and does not represent any official service; " +
+        "only the return address shows who receives the authorisation."),
+    loginTitle: "Sign in to your Kangaroo account first",
+    email: "Email", password: "Password", login: "Sign in",
+    google: "Continue with Google", apple: "Continue with Apple",
+    signedInAs: (e) => "Signed in as " + e,
+    scopeTitle: "Choose the access level",
+    writeTitle: "Read and write (default)",
+    writeBody: "The AI assistant can read the events you may see and, inheriting your own permissions, carry out the ordinary operations you may do, on your instructions: add, change and delete events, import timetables, reschedule and cancel; create, rename and delete circles, manage groups and members (including removing members), and approve or reject join applications and event-edit proposals. Editing another member's event still needs the creator's consent first, and only the creator can delete an event. Writes are also limited by your own permissions and subscription entitlement; the assistant confirms with you in the conversation before executing, with no second confirmation in the app. Account deletion, password changes, purchases and AI-connection changes cannot be delegated.",
+    readTitle: "Read only",
+    readBody: "The AI assistant can only view events and answer questions; it cannot add, change or delete events, manage circles, groups or members, or approve or reject join applications and edit proposals. Writes such as importing a timetable must be done manually in the app, and a detected time conflict cannot be written back, which may cause omissions or errors.",
+    scopeNote: "Read-only does not narrow what can be read: the reading scope is the same as read-and-write, only writing is removed. You can change the level or disconnect at any time in the app under Settings > Connect AI Assistant, effective immediately.",
+    requestedReadOnly: "This AI assistant requested read-only access this time, so it cannot be changed to read-and-write here; you can change it in the app after connecting.",
+    consentText: (n) =>
+      "<p>Once connected, " + esc(n) + " can read the events you may see in Kangaroo, including events other members share with you set to visible details, and circle and member lists (defined names and permissions). Events set to not visible cannot be read. Attachments and voice content cannot be read through the AI assistant.</p>" +
+      "<p>The authorisation stays valid until you disconnect in the app. After disconnecting, " + esc(n) + " cannot read new event content; content already sent into its conversation is not deleted. Disconnecting affects only this AI assistant.</p>",
+    consent1: (n) => "I understand and agree to connect " + n,
+    othersTitle: "Allow other people's AI assistants to read events I share",
+    othersBody: "Events I share with family or circle members set to visible details may be read by the AI assistant they connect, so family and circle members can include them when checking arrangements and time conflicts, with fewer omissions. Events set to not visible are not read this way. Declining does not affect joining circles, sharing events, or using the app yourself.",
+    othersAgree: "Agree", othersDecline: "Decline",
+    othersNote: "You can change this at any time in the app under Settings > Privacy.",
+    approve: "Agree and connect", deny: "Cancel",
+    privacy: "Privacy Policy",
+    errParams: "This authorisation link is incomplete. Please start the connection again from your AI assistant.",
+    errClient: "This AI assistant could not be verified, so authorisation has stopped. Please start again from your AI assistant.",
+    errLogin: "Sign-in failed. Check your email and password and try again.",
+    errConsent: "Authorisation could not be completed. Please try again; if it keeps failing, check the connection state in the app.",
+    working: "Working…",
+  },
+};
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+}
+const $ = (id) => document.getElementById(id);
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+  $("langToggle").textContent = t.toggle;
+  const name = client
+    ? (client.display_name || client.client_name) : "AI";
+  $("title").textContent = t.title(name);
+  $("subtitle").textContent = t.subtitle;
+  if (client) {
+    $("clientCard").hidden = false;
+    $("clientCard").innerHTML = t.clientCard(
+      name, client.redirect_uri || params.redirect_uri
+        || client.redirect_host,
+      lang === "zh" ? client.developer_desc_zh : client.developer_desc_en,
+      client.verified === true);
+  }
+  $("loginTitle").textContent = t.loginTitle;
+  $("email").placeholder = t.email;
+  $("password").placeholder = t.password;
+  $("loginBtn").textContent = t.login;
+  $("googleBtn").textContent = t.google;
+  $("appleBtn").textContent = t.apple;
+  if (session) $("signedInAs").textContent = t.signedInAs(session.email || "");
+  $("scopeTitle").textContent = t.scopeTitle;
+  $("writeTitle").textContent = t.writeTitle;
+  $("writeBody").textContent = t.writeBody;
+  $("readTitle").textContent = t.readTitle;
+  $("readBody").textContent = t.readBody;
+  $("scopeNote").textContent = t.scopeNote +
+    (requestedReadOnly() ? " " + t.requestedReadOnly : "");
+  $("consentText").innerHTML = t.consentText(name);
+  $("consent1Label").textContent = t.consent1(name);
+  $("othersTitle").textContent = t.othersTitle;
+  $("othersBody").textContent = t.othersBody;
+  $("othersAgree").textContent = t.othersAgree;
+  $("othersDecline").textContent = t.othersDecline;
+  $("othersNote").textContent = t.othersNote;
+  $("approveBtn").textContent = t.approve;
+  $("denyBtn").textContent = t.deny;
+  $("privacyLink").textContent = t.privacy;
+  validate();
+}
+function validate() {
+  const othersOk = othersAnswered !== false ||
+    document.querySelector("input[name=others]:checked");
+  $("approveBtn").disabled = !($("consent1").checked && othersOk);
+}
+$("langToggle").onclick = () => { lang = lang === "zh" ? "en" : "zh"; render(); };
+document.addEventListener("change", validate);
+
+function saveParamsForOAuthRedirect() {
+  sessionStorage.setItem("kangaroo_oauth_params", JSON.stringify(params));
+}
+function restoreParams() {
+  if (params.client_id) return;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem("kangaroo_oauth_params") || "null");
+    if (saved) Object.assign(params, saved);
+  } catch (e) { /* ignore */ }
+}
+function requestedReadOnly() {
+  return !!params.scope &&
+    !params.scope.split(/\s+/).includes("calendar:write");
+}
+async function loadClient() {
+  const u = MCP + "/authorize-info?client_id=" +
+    encodeURIComponent(params.client_id) + "&redirect_uri=" +
+    encodeURIComponent(params.redirect_uri);
+  const r = await fetch(u);
+  if (!r.ok) throw new Error("client");
+  client = await r.json();
+  // A client that asked for read-only is capped at
+  // read-only (granted scope never exceeds the request);
+  // otherwise the default is read-and-write.
+  if (requestedReadOnly()) {
+    document.querySelector("input[name=scope][value=read]").checked = true;
+    document.querySelector("input[name=scope][value=write]").disabled = true;
+  }
+}
+async function loadOthersAnswered() {
+  const r = await fetch(
+    SUPABASE + "/rest/v1/user_consents?select=others_muse_read", {
+      headers: {
+        apikey: PUBLISHABLE,
+        Authorization: "Bearer " + session.access_token,
+      },
+    });
+  const rows = r.ok ? await r.json() : [];
+  othersAnswered = rows.length > 0 &&
+    rows[0].others_muse_read !== null &&
+    rows[0].others_muse_read !== undefined;
+  $("othersSection").hidden = othersAnswered;
+}
+async function afterLogin() {
+  $("loginSection").hidden = true;
+  $("consentSection").hidden = false;
+  await loadOthersAnswered();
+  render();
+}
+$("loginBtn").onclick = async () => {
+  $("error").textContent = "";
+  const r = await fetch(
+    SUPABASE + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { apikey: PUBLISHABLE, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: $("email").value.trim(),
+        password: $("password").value,
+      }),
+    });
+  if (!r.ok) { $("error").textContent = T[lang].errLogin; return; }
+  const data = await r.json();
+  session = { access_token: data.access_token, email: data.user && data.user.email };
+  await afterLogin();
+};
+function providerLogin(provider) {
+  saveParamsForOAuthRedirect();
+  location.href = SUPABASE + "/auth/v1/authorize?provider=" + provider +
+    "&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
+}
+$("googleBtn").onclick = () => providerLogin("google");
+$("appleBtn").onclick = () => providerLogin("apple");
+
+function redirectBack(extra) {
+  const u = new URL(params.redirect_uri);
+  for (const [k, v] of Object.entries(extra)) u.searchParams.set(k, v);
+  if (params.state) u.searchParams.set("state", params.state);
+  location.href = u.toString();
+}
+$("denyBtn").onclick = () => redirectBack({
+  error: "access_denied", iss: "https://calendar.joeapps.au",
+});
+$("approveBtn").onclick = async () => {
+  $("error").textContent = "";
+  $("approveBtn").disabled = true;
+  $("approveBtn").textContent = T[lang].working;
+  const scope = document.querySelector("input[name=scope]:checked").value;
+  const body = {
+    client_id: params.client_id,
+    redirect_uri: params.redirect_uri,
+    code_challenge: params.code_challenge,
+    code_challenge_method: params.code_challenge_method,
+    scope,
+  };
+  if (params.resource) body.resource = params.resource;
+  if (params.scope) body.requested_scope = params.scope;
+  if (othersAnswered === false) {
+    body.others_read =
+      document.querySelector("input[name=others]:checked").value === "true";
+  }
+  const r = await fetch(MCP + "/authorize", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + session.access_token,
+    },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) {
+    $("error").textContent = T[lang].errConsent;
+    render();
+    return;
+  }
+  const data = await r.json();
+  sessionStorage.removeItem("kangaroo_oauth_params");
+  redirectBack({ code: data.code,
+                 iss: data.iss || "https://calendar.joeapps.au" });
+};
+
+(async function init() {
+  restoreParams();
+  // Returning from Google / Apple sign-in: tokens in the hash.
+  if (location.hash.includes("access_token=")) {
+    const h = new URLSearchParams(location.hash.slice(1));
+    session = { access_token: h.get("access_token"), email: "" };
+    history.replaceState(null, "", location.pathname + location.search);
+    const r = await fetch(SUPABASE + "/auth/v1/user", {
+      headers: {
+        apikey: PUBLISHABLE,
+        Authorization: "Bearer " + session.access_token,
+      },
+    });
+    if (r.ok) session.email = (await r.json()).email || "";
+  }
+  render();
+  if ((q.get("response_type") && q.get("response_type") !== "code") ||
+      !params.client_id || !params.redirect_uri ||
+      !params.code_challenge ||
+      params.code_challenge_method !== "S256") {
+    $("error").textContent = T[lang].errParams;
+    return;
+  }
+  try {
+    await loadClient();
+  } catch (e) {
+    $("error").textContent = T[lang].errClient;
+    return;
+  }
+  render();
+  if (session) await afterLogin();
+  else $("loginSection").hidden = false;
+})();
+</script>
+</body>
+</html>

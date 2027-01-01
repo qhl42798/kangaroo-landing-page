@@ -1,0 +1,27 @@
+{
+  "issuer": "https://calendar.joeapps.au",
+  "authorization_endpoint": "https://calendar.joeapps.au/oauth.html",
+  "token_endpoint": "https://lhqmgwvjivrpenppscah.supabase.co/functions/v1/kangaroo-mcp/token",
+  "registration_endpoint": "https://lhqmgwvjivrpenppscah.supabase.co/functions/v1/kangaroo-mcp/register",
+  "revocation_endpoint": "https://lhqmgwvjivrpenppscah.supabase.co/functions/v1/kangaroo-mcp/revoke",
+  "scopes_supported": [
+    "calendar:read",
+    "calendar:write"
+  ],
+  "response_types_supported": [
+    "code"
+  ],
+  "grant_types_supported": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "code_challenge_methods_supported": [
+    "S256"
+  ],
+  "token_endpoint_auth_methods_supported": [
+    "none"
+  ],
+  "authorization_response_iss_parameter_supported": true,
+  "client_id_metadata_document_supported": false,
+  "service_documentation": "https://calendar.joeapps.au/privacy.html"
+}
