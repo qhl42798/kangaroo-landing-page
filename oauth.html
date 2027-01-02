@@ -27,6 +27,7 @@
 <h1 id="title"></h1>
 <p class="meta" id="subtitle"></p>
 <div class="card warn" id="clientCard" hidden></div>
+<div class="card" id="trustNote"></div>
 <div class="error" id="error"></div>
 
 <section id="loginSection" hidden>
@@ -55,7 +56,7 @@
     <input type="checkbox" id="consent1">
     <b id="consent1Label"></b>
   </label>
-  <div id="othersSection" hidden>
+  <div id="othersSection">
     <h2 id="othersTitle"></h2>
     <p id="othersBody"></p>
     <label class="choice">
@@ -78,7 +79,10 @@
 "use strict";
 const SUPABASE = "https://lhqmgwvjivrpenppscah.supabase.co";
 const PUBLISHABLE = "sb_publishable__3D5cpc22vNh4zMtGT075A_2G-zgBl8";
-const MCP = SUPABASE + "/functions/v1/kangaroo-mcp";
+// Build 223: OAuth endpoints on the issuer domain
+// (proxied to the kangaroo-mcp function by the landing
+// site); Supabase is only the account sign-in backend.
+const MCP = "https://calendar.joeapps.au";
 const q = new URLSearchParams(location.search);
 const params = {
   client_id: q.get("client_id") || "",
@@ -90,7 +94,8 @@ const params = {
   scope: q.get("scope") || "",
 };
 let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
-let client = null, session = null, othersAnswered = null;
+let client = null, session = null, othersAnswered = null,
+  othersValue = null;
 
 const T = {
   zh: {
@@ -122,11 +127,14 @@ const T = {
     othersBody: "我分享给家人或圈子成员、并设为「可见详情」的日程，可以被对方连接的 AI 助理读取，以便家人和圈子成员查询安排、检查时间冲突时一并纳入，减少遗漏。设为「不可见」的日程详情不会因此被读取。不同意不影响加入圈子、分享日程及本人在 App 内的正常使用。",
     othersAgree: "同意", othersDecline: "不同意",
     othersNote: "作出选择后，可随时在 App「设置 > 隐私」中更改。",
+    othersNoteAnswered: "已预选你当前的设置，可在此更改；也可随时在 App「设置 > 隐私」中更改。",
+    trustNote: "Muse 询问「允许 Muse 与 joeapps.au 分享信息」时，请选择「总是允许此站点」；选择「允许一次」仅本次有效；选择「拒绝」将无法连接。",
     approve: "同意并连接", deny: "取消",
     privacy: "隐私政策",
     errParams: "授权链接不完整，请回到 AI 助理处重新发起连接。",
     errClient: "无法确认这个 AI 助理的身份，授权已停止。请回到 AI 助理处重新发起连接。",
     errLogin: "登录失败，请检查邮箱和密码后重试。",
+    errProvider: "第三方登录未完成，请重试，或改用邮箱登录。",
     errConsent: "授权未能完成，请重试；如持续失败，请在 App 内查看连接状态。",
     working: "处理中…",
   },
@@ -163,11 +171,14 @@ const T = {
     othersBody: "Events I share with family or circle members set to visible details may be read by the AI assistant they connect, so family and circle members can include them when checking arrangements and time conflicts, with fewer omissions. Events set to not visible are not read this way. Declining does not affect joining circles, sharing events, or using the app yourself.",
     othersAgree: "Agree", othersDecline: "Decline",
     othersNote: "You can change this at any time in the app under Settings > Privacy.",
+    othersNoteAnswered: "Your current setting is preselected; you can change it here, or at any time in the app under Settings > Privacy.",
+    trustNote: "When Muse asks \u201cAllow Muse to share information with joeapps.au\u201d, choose \u201cAlways allow this site\u201d; choosing \u201cAllow once\u201d applies only this time; choosing \u201cDeny\u201d will prevent the connection.",
     approve: "Agree and connect", deny: "Cancel",
     privacy: "Privacy Policy",
     errParams: "This authorisation link is incomplete. Please start the connection again from your AI assistant.",
     errClient: "This AI assistant could not be verified, so authorisation has stopped. Please start again from your AI assistant.",
     errLogin: "Sign-in failed. Check your email and password and try again.",
+    errProvider: "Third-party sign-in did not complete. Please try again, or sign in with email.",
     errConsent: "Authorisation could not be completed. Please try again; if it keeps failing, check the connection state in the app.",
     working: "Working…",
   },
@@ -214,29 +225,49 @@ function render() {
   $("othersBody").textContent = t.othersBody;
   $("othersAgree").textContent = t.othersAgree;
   $("othersDecline").textContent = t.othersDecline;
-  $("othersNote").textContent = t.othersNote;
+  $("othersNote").textContent = othersAnswered
+    ? t.othersNoteAnswered : t.othersNote;
+  $("trustNote").textContent = t.trustNote;
   $("approveBtn").textContent = t.approve;
   $("denyBtn").textContent = t.deny;
   $("privacyLink").textContent = t.privacy;
   validate();
 }
 function validate() {
-  const othersOk = othersAnswered !== false ||
-    document.querySelector("input[name=others]:checked");
+  const othersOk =
+    !!document.querySelector("input[name=others]:checked");
   $("approveBtn").disabled = !($("consent1").checked && othersOk);
 }
 $("langToggle").onclick = () => { lang = lang === "zh" ? "en" : "zh"; render(); };
 document.addEventListener("change", validate);
 
 function saveParamsForOAuthRedirect() {
-  sessionStorage.setItem("kangaroo_oauth_params", JSON.stringify(params));
+  // Both storages: some in-app browsers drop sessionStorage
+  // across the Apple/Google round-trip. Cleared on success.
+  const raw = JSON.stringify(params);
+  try { sessionStorage.setItem("kangaroo_oauth_params", raw); }
+  catch (e) { /* ignore */ }
+  try { localStorage.setItem("kangaroo_oauth_params", raw); }
+  catch (e) { /* ignore */ }
+}
+function clearSavedParams() {
+  try { sessionStorage.removeItem("kangaroo_oauth_params"); }
+  catch (e) { /* ignore */ }
+  try { localStorage.removeItem("kangaroo_oauth_params"); }
+  catch (e) { /* ignore */ }
 }
 function restoreParams() {
   if (params.client_id) return;
-  try {
-    const saved = JSON.parse(sessionStorage.getItem("kangaroo_oauth_params") || "null");
-    if (saved) Object.assign(params, saved);
-  } catch (e) { /* ignore */ }
+  for (const store of [sessionStorage, localStorage]) {
+    try {
+      const saved = JSON.parse(
+        store.getItem("kangaroo_oauth_params") || "null");
+      if (saved && saved.client_id) {
+        Object.assign(params, saved);
+        return;
+      }
+    } catch (e) { /* ignore */ }
+  }
 }
 function requestedReadOnly() {
   return !!params.scope &&
@@ -266,10 +297,20 @@ async function loadOthersAnswered() {
       },
     });
   const rows = r.ok ? await r.json() : [];
-  othersAnswered = rows.length > 0 &&
-    rows[0].others_muse_read !== null &&
-    rows[0].others_muse_read !== undefined;
-  $("othersSection").hidden = othersAnswered;
+  othersValue = rows.length > 0
+    ? rows[0].others_muse_read : null;
+  othersAnswered = othersValue !== null &&
+    othersValue !== undefined;
+  // Second consent is always shown on the authorisation
+  // page, even if already answered in the app: preselect
+  // the current value so the user can see and change it
+  // here. Unanswered users must make a choice.
+  $("othersSection").hidden = false;
+  for (const radio of
+       document.querySelectorAll("input[name=others]")) {
+    radio.checked = othersAnswered &&
+      (radio.value === "true") === othersValue;
+  }
 }
 async function afterLogin() {
   $("loginSection").hidden = true;
@@ -277,8 +318,16 @@ async function afterLogin() {
   await loadOthersAnswered();
   render();
 }
+$("password").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") $("loginBtn").click();
+});
 $("loginBtn").onclick = async () => {
   $("error").textContent = "";
+  if (!$("email").value.trim() || !$("password").value) {
+    $("error").textContent = T[lang].errLogin;
+    return;
+  }
+  $("loginBtn").disabled = true;
   const r = await fetch(
     SUPABASE + "/auth/v1/token?grant_type=password", {
       method: "POST",
@@ -288,6 +337,7 @@ $("loginBtn").onclick = async () => {
         password: $("password").value,
       }),
     });
+  $("loginBtn").disabled = false;
   if (!r.ok) { $("error").textContent = T[lang].errLogin; return; }
   const data = await r.json();
   session = { access_token: data.access_token, email: data.user && data.user.email };
@@ -295,8 +345,17 @@ $("loginBtn").onclick = async () => {
 };
 function providerLogin(provider) {
   saveParamsForOAuthRedirect();
+  // Fixed redirect target, never derived from the current
+  // path: Cloudflare Pages 308-redirects /oauth.html to
+  // /oauth, so location.pathname here is "/oauth", which is
+  // not in the Supabase redirect allowlist. Supabase then
+  // falls back to the Site URL and the sign-in is lost
+  // (build 223 bug). The allowlisted URL is oauth.html;
+  // the return hop 308s back to /oauth and the browser
+  // carries the #access_token fragment across it.
   location.href = SUPABASE + "/auth/v1/authorize?provider=" + provider +
-    "&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
+    "&redirect_to=" +
+    encodeURIComponent("https://calendar.joeapps.au/oauth.html");
 }
 $("googleBtn").onclick = () => providerLogin("google");
 $("appleBtn").onclick = () => providerLogin("apple");
@@ -307,9 +366,12 @@ function redirectBack(extra) {
   if (params.state) u.searchParams.set("state", params.state);
   location.href = u.toString();
 }
-$("denyBtn").onclick = () => redirectBack({
-  error: "access_denied", iss: "https://calendar.joeapps.au",
-});
+$("denyBtn").onclick = () => {
+  clearSavedParams();
+  redirectBack({
+    error: "access_denied", iss: "https://calendar.joeapps.au",
+  });
+};
 $("approveBtn").onclick = async () => {
   $("error").textContent = "";
   $("approveBtn").disabled = true;
@@ -324,10 +386,8 @@ $("approveBtn").onclick = async () => {
   };
   if (params.resource) body.resource = params.resource;
   if (params.scope) body.requested_scope = params.scope;
-  if (othersAnswered === false) {
-    body.others_read =
-      document.querySelector("input[name=others]:checked").value === "true";
-  }
+  body.others_read =
+    document.querySelector("input[name=others]:checked").value === "true";
   const r = await fetch(MCP + "/authorize", {
     method: "POST",
     headers: {
@@ -342,18 +402,31 @@ $("approveBtn").onclick = async () => {
     return;
   }
   const data = await r.json();
-  sessionStorage.removeItem("kangaroo_oauth_params");
+  clearSavedParams();
   redirectBack({ code: data.code,
                  iss: data.iss || "https://calendar.joeapps.au" });
 };
 
 (async function init() {
   restoreParams();
-  // Returning from Google / Apple sign-in: tokens in the hash.
-  if (location.hash.includes("access_token=")) {
-    const h = new URLSearchParams(location.hash.slice(1));
+  // Returning from Google / Apple sign-in (or with an
+  // error, if cancelled or failed). Tokens normally
+  // arrive in the hash; also accept them in the query, in
+  // case an intermediary redirect rewrites the fragment.
+  const hashParams = new URLSearchParams(
+    location.hash.startsWith("#") ? location.hash.slice(1) : "");
+  const returned = hashParams.get("access_token") ||
+      hashParams.get("error") || hashParams.get("error_description")
+    ? hashParams : q;
+  let providerFailed = false;
+  if (returned.get("error") || returned.get("error_description")) {
+    providerFailed = true;
+    history.replaceState(null, "", location.pathname);
+  }
+  if (returned.get("access_token")) {
+    const h = returned;
     session = { access_token: h.get("access_token"), email: "" };
-    history.replaceState(null, "", location.pathname + location.search);
+    history.replaceState(null, "", location.pathname);
     const r = await fetch(SUPABASE + "/auth/v1/user", {
       headers: {
         apikey: PUBLISHABLE,
@@ -363,6 +436,7 @@ $("approveBtn").onclick = async () => {
     if (r.ok) session.email = (await r.json()).email || "";
   }
   render();
+  if (providerFailed) $("error").textContent = T[lang].errProvider;
   if ((q.get("response_type") && q.get("response_type") !== "code") ||
       !params.client_id || !params.redirect_uri ||
       !params.code_challenge ||
@@ -382,4 +456,5 @@ $("approveBtn").onclick = async () => {
 })();
 </script>
 </body>
+<!-- build226 trust wording -->
 </html>
